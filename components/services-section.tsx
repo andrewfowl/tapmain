@@ -15,10 +15,7 @@ export function ServicesSection() {
           <AnimateOnScroll key={service.slug} animation="fade-in-up" delay={index * 50}>
             <div className="bg-white/5 border border-white/10 hover:border-white/25 transition-colors rounded-lg overflow-hidden h-full flex flex-col">
               <div className="p-7 border-b border-white/10">
-                <div className="flex items-center gap-3">
-                  <span className="text-white/50 text-base font-mono">{String(index + 1).padStart(2, "0")}</span>
-                  <h3 className="text-xl md:text-2xl font-semibold text-white text-balance">{service.title}</h3>
-                </div>
+                <h3 className="text-xl md:text-2xl font-semibold text-white text-balance">{service.title}</h3>
                 <p className="mt-4 text-lg leading-relaxed text-white/90 text-pretty">{service.summary}</p>
               </div>
               <ul className="p-7 space-y-3 flex-1">

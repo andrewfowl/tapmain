@@ -2,9 +2,8 @@
 
 import { useState, useEffect } from "react"
 import { createPortal } from "react-dom"
-import { Button } from "@/components/ui/button"
 import { RiskAssessment } from "@/components/risk-assessment"
-import { X } from "lucide-react"
+import { ArrowRight, X } from "lucide-react"
 
 export default function InteractiveAssessmentButton() {
   const [isOpen, setIsOpen] = useState(false)
@@ -44,14 +43,14 @@ export default function InteractiveAssessmentButton() {
 
   return (
     <>
-      <Button
-        variant="outline"
-        size="lg"
-        className="border-white/20 text-white hover:bg-white/10 bg-transparent rounded-full px-8 py-6 text-base font-medium transition-all"
+      <button
+        type="button"
+        className="group inline-flex items-center gap-1.5 text-base font-medium text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
         onClick={() => setIsOpen(true)}
       >
-        Interactive Assessment
-      </Button>
+        Not sure where you stand? Take the risk assessment
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      </button>
       {mounted && modal && createPortal(modal, document.body)}
     </>
   )

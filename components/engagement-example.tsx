@@ -16,12 +16,11 @@ export function EngagementExample() {
       aria-labelledby="engagement-example-title"
       className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8"
     >
-      <p className="text-xs font-medium uppercase tracking-wider text-white/50">Representative engagement</p>
-      <h2 id="engagement-example-title" className="mt-3 text-xl font-semibold text-white text-balance">
+      <h2 id="engagement-example-title" className="text-xl font-semibold text-white text-balance">
         Token compensation for a venture-backed protocol heading into its first audit
       </h2>
-      <p className="mt-3 text-sm leading-relaxed text-white/70">
-        The team had granted tokens to employees and advisors across several vesting structures, with no accounting
+      <p className="mt-3 text-sm leading-relaxed text-white/80">
+        A representative engagement. The team had granted tokens to employees and advisors across several vesting structures, with no accounting
         position documented.
       </p>
 
@@ -40,10 +39,9 @@ export function EngagementExample() {
       </ol>
 
       <div className="mt-6 border-t border-white/10 pt-5">
-        <p className="text-xs font-medium uppercase tracking-wider text-white/50">Outcome</p>
-        <p className="mt-2 flex items-start gap-2 text-sm text-white">
+        <p className="flex items-start gap-2 text-sm text-white">
           <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" aria-hidden="true" />
-          An auditor-ready accounting position, documented before fieldwork began.
+          Outcome: an auditor-ready accounting position, documented before fieldwork began.
         </p>
         <ul className="mt-4 flex flex-wrap gap-2" aria-label="Deliverables">
           {DELIVERABLES.map((d) => (

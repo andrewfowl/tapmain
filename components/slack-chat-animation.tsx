@@ -68,13 +68,12 @@ export function SlackChatAnimation() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left side - Text content */}
           <div>
-            <p className="text-white/40 text-xs font-medium tracking-widest uppercase mb-6">Communication</p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-[1.1]">
-              We keep it tight
+              We keep it tight{" "}
               <br />
               via Slack.
             </h2>
-            <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-md">
+            <p className="text-white/80 text-base md:text-lg leading-relaxed max-w-md">
               Enjoy a dedicated Slack channel for real-time updates and collaboration. Plus, benefit from weekly
               check-in calls to review progress and discuss your needs.
             </p>

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react"
 
 interface AnimateOnScrollProps {
   children: ReactNode
@@ -8,6 +8,7 @@ interface AnimateOnScrollProps {
   delay?: number
   className?: string
   threshold?: number
+  as?: "div" | "li"
 }
 
 export function AnimateOnScroll({
@@ -16,8 +17,9 @@ export function AnimateOnScroll({
   delay = 0,
   className = "",
   threshold = 0,
+  as: Tag = "div",
 }: AnimateOnScrollProps) {
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLElement>(null)
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -46,12 +48,12 @@ export function AnimateOnScroll({
   }, [threshold])
 
   return (
-    <div
-      ref={ref}
+    <Tag
+      ref={ref as RefObject<HTMLDivElement & HTMLLIElement>}
       className={`${className} ${isVisible ? `animate-${animation}` : "opacity-0"}`}
       style={{ animationDelay: `${delay}ms` }}
     >
       {children}
-    </div>
+    </Tag>
   )
 }
