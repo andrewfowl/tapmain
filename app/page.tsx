@@ -20,6 +20,7 @@ import { BOOKING_URL } from "@/lib/site"
 import { getPublishedResources } from "@/actions/resources-actions"
 import { AboutSection } from "@/components/about-section"
 import { JsonLd } from "@/lib/structured-data"
+import { LogoMarquee } from "@/components/logo-marquee"
 
 async function FeaturedSolutionsContent() {
   const allSolutions = await getPublishedSolutions()
@@ -240,33 +241,7 @@ export default function HomePage() {
               <AnimateOnScroll animation="fade-in" delay={400}>
                 <div className="pt-10">
                   <p className="text-white/40 text-sm mb-6">Trusted by teams at</p>
-                  <div className="flex flex-wrap items-center gap-10">
-                    <img
-                      src="/images/logos/overclock-logo.svg"
-                      alt="Overclock"
-                      className="h-6 opacity-50 hover:opacity-100 transition-opacity light:invert"
-                    />
-                    <img
-                      src="/images/logos/alt5-logo.png"
-                      alt="Alt5 Sigma"
-                      className="h-6 w-auto opacity-50 hover:opacity-100 transition-opacity light:invert light:hue-rotate-180"
-                    />
-                    <img
-                      src="/images/logos/figment-logo.svg"
-                      alt="Figment"
-                      className="h-6 opacity-50 hover:opacity-100 transition-opacity"
-                    />
-                    <img
-                      src="/images/logos/akash-logo.svg"
-                      alt="Akash"
-                      className="h-6 opacity-50 hover:opacity-100 transition-opacity"
-                    />
-                    <img
-                      src="/images/logos/aragon-logo.svg"
-                      alt="Aragon"
-                      className="h-6 opacity-50 hover:opacity-100 transition-opacity light:invert"
-                    />
-                  </div>
+                  <LogoMarquee />
                 </div>
               </AnimateOnScroll>
             </div>

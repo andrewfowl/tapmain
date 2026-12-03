@@ -82,8 +82,7 @@ export function SlackChatAnimation() {
 
           {/* Right side - Chat bubbles container */}
           <div className="relative flex justify-center">
-            {/* Subtle glow effect */}
-            <div className="absolute -inset-8 bg-gradient-to-r from-white/5 via-transparent to-white/5 blur-3xl opacity-30" />
+
 
             {/* Chat bubbles container */}
             <div className="relative w-full max-w-md space-y-4 py-8">
