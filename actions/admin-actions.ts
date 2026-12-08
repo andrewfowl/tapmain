@@ -805,11 +805,27 @@ export async function getProjectsForDeliverableUpload() {
     .order("created_at", { ascending: false })
 
   if (error) {
-    console.log("[v0] getProjectsForDeliverableUpload error:", error)
+    console.error("getProjectsForDeliverableUpload error:", error)
     return []
   }
-  console.log("[v0] getProjectsForDeliverableUpload returned", data?.length, "projects")
-  return data || []
+
+  // Supabase types embedded relations as arrays; a many-to-one FK returns a single object at runtime.
+  return (data ?? []).map((project) => {
+    const profile = Array.isArray(project.profiles) ? (project.profiles[0] ?? null) : project.profiles
+    return {
+      id: project.id as string,
+      name: project.name as string,
+      status: project.status as string,
+      user_id: project.user_id as string,
+      profiles: profile
+        ? {
+            full_name: (profile.full_name ?? null) as string | null,
+            email: profile.email as string,
+            company_name: (profile.company_name ?? null) as string | null,
+          }
+        : null,
+    }
+  })
 }
 
 export async function getCustomerById(id: string) {

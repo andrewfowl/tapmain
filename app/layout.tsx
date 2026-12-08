@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://techaccountingpro.com"),
   title: { default: SITE_TITLE, template: "%s | TechAccountingPro" },
   description: SITE_DESCRIPTION,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
   openGraph: {
     url: "https://techaccountingpro.com/",
     title: SITE_TITLE,

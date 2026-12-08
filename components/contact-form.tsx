@@ -2,7 +2,9 @@
 
 import type React from "react"
 import { useState } from "react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { BOOKING_URL } from "@/lib/site"
 import { Checkbox } from "@/components/ui/checkbox"
 import TechnicalInquiryForm from "./technical-inquiry-form"
 import { submitContactForm } from "@/actions/contact-actions"
@@ -79,7 +81,9 @@ export default function ContactForm() {
     <div className="space-y-12 py-8">
       <div className="text-center space-y-4">
         <h2 className="text-3xl md:text-4xl font-bold text-white">Get in touch</h2>
-        <p className="text-white/60 text-lg max-w-xl mx-auto">Tell us about your accounting question or upcoming audit</p>
+        <p className="text-white/80 text-lg max-w-xl mx-auto">
+          Tell us about your accounting question or upcoming audit. We reply within one business day.
+        </p>
       </div>
 
       <div className="max-w-2xl mx-auto">
@@ -93,6 +97,8 @@ export default function ContactForm() {
                 id="firstName"
                 name="firstName"
                 type="text"
+                autoComplete="given-name"
+                maxLength={100}
                 value={formData.firstName}
                 onChange={handleInputChange}
                 className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent text-white placeholder-white/30 transition-all"
@@ -108,6 +114,8 @@ export default function ContactForm() {
                 id="lastName"
                 name="lastName"
                 type="text"
+                autoComplete="family-name"
+                maxLength={100}
                 value={formData.lastName}
                 onChange={handleInputChange}
                 className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent text-white placeholder-white/30 transition-all"
@@ -119,12 +127,16 @@ export default function ContactForm() {
 
           <div className="space-y-2">
             <label htmlFor="email" className="text-sm font-medium text-white/80">
-              Email Address
+              Work email
             </label>
             <input
               id="email"
               name="email"
               type="email"
+              inputMode="email"
+              autoComplete="email"
+              spellCheck={false}
+              maxLength={254}
               value={formData.email}
               onChange={handleInputChange}
               className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent text-white placeholder-white/30 transition-all"
@@ -135,12 +147,14 @@ export default function ContactForm() {
 
           <div className="space-y-2">
             <label htmlFor="company" className="text-sm font-medium text-white/80">
-              Company
+              Company <span className="font-normal text-white/50">(optional)</span>
             </label>
             <input
               id="company"
               name="company"
               type="text"
+              autoComplete="organization"
+              maxLength={200}
               value={formData.company}
               onChange={handleInputChange}
               className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent text-white placeholder-white/30 transition-all"
@@ -150,12 +164,14 @@ export default function ContactForm() {
 
           <div className="space-y-2">
             <label htmlFor="subject" className="text-sm font-medium text-white/80">
-              Subject
+              Subject <span className="font-normal text-white/50">(optional)</span>
             </label>
             <input
               id="subject"
               name="subject"
               type="text"
+              autoComplete="off"
+              maxLength={200}
               value={formData.subject}
               onChange={handleInputChange}
               className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent text-white placeholder-white/30 transition-all"
@@ -171,6 +187,9 @@ export default function ContactForm() {
               id="message"
               name="message"
               rows={5}
+              required
+              minLength={10}
+              maxLength={5000}
               value={formData.message}
               onChange={handleInputChange}
               className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent text-white placeholder-white/30 transition-all resize-none"
@@ -191,6 +210,7 @@ export default function ContactForm() {
 
           {submitMessage && (
             <div
+              role={submitMessage.type === "error" ? "alert" : "status"}
               className={`p-4 rounded-lg ${
                 submitMessage.type === "success"
                   ? "bg-green-500/10 border border-green-500/30 text-green-400"
@@ -203,7 +223,7 @@ export default function ContactForm() {
                   {" "}
                   Want to talk sooner?{" "}
                   <a
-                    href="https://cal.com/andrew-belonogov/30min"
+                    href={BOOKING_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-medium underline hover:text-green-300"
@@ -224,11 +244,11 @@ export default function ContactForm() {
               className="mt-1 border-white/20 data-[state=checked]:bg-white data-[state=checked]:text-black"
               required
             />
-            <label htmlFor="privacy" className="text-sm text-white/50 leading-relaxed">
+            <label htmlFor="privacy" className="text-sm text-white/70 leading-relaxed">
               I agree to the{" "}
-              <button type="button" className="text-white/70 hover:text-white underline">
+              <Link href="/privacy" target="_blank" className="text-white/85 hover:text-white underline">
                 Privacy Policy
-              </button>{" "}
+              </Link>{" "}
               and consent to being contacted about our services.
             </label>
           </div>
@@ -249,7 +269,7 @@ export default function ContactForm() {
               className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 bg-transparent"
               asChild
             >
-              <a href="https://cal.com/andrew-belonogov/30min" target="_blank" rel="noopener noreferrer">
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                 Book a Meeting
               </a>
             </Button>

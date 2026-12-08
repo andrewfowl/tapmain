@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useState } from "react"
 import dynamic from "next/dynamic"
 import { MessageCircle, X } from "lucide-react"
+import { OPEN_CHAT_EVENT } from "@/lib/site"
 
 const ChatPanel = dynamic(() => import("@/components/chat-panel").then((m) => m.ChatPanel), { ssr: false })
 const loadPanel = () => import("@/components/chat-panel")
 
 const TEASER_KEY = "tap_chat_teaser_seen"
-const TEASER_DELAY_MS = 25000
+const TEASER_DELAY_MS = 12000
 
 export function WelcomeChat() {
   const [mounted, setMounted] = useState(false)
@@ -22,12 +23,17 @@ export function WelcomeChat() {
     } catch {}
   }, [])
 
-  const openChat = () => {
+  const openChat = useCallback(() => {
     dismissTeaser()
     setMounted(true)
     setOpen(true)
-  }
+  }, [dismissTeaser])
   const closeChat = useCallback(() => setOpen(false), [])
+
+  useEffect(() => {
+    window.addEventListener(OPEN_CHAT_EVENT, openChat)
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, openChat)
+  }, [openChat])
 
   // A small, dismissible nudge once per visitor, never on paid-ad landings.
   useEffect(() => {
@@ -68,10 +74,19 @@ export function WelcomeChat() {
         onFocus={loadPanel}
         aria-expanded={open}
         aria-controls="tap-chat-panel"
-        aria-label={open ? "Close chat" : "Chat with TechAccountingPro assistant"}
-        className="fixed bottom-5 right-5 z-[90] flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white text-black shadow-lg shadow-black/40 transition-transform hover:scale-105"
+        aria-label={open ? "Close chat" : "Ask a question: chat with the TechAccountingPro assistant"}
+        className={`fixed bottom-5 right-5 z-[90] flex h-12 items-center justify-center gap-2 rounded-full bg-brand font-semibold text-brand-charcoal shadow-lg shadow-black/40 ring-1 ring-black/10 transition-transform hover:scale-105 ${
+          open ? "w-12" : "px-5"
+        }`}
       >
-        {open ? <X className="h-5 w-5" aria-hidden /> : <MessageCircle className="h-5 w-5" aria-hidden />}
+        {open ? (
+          <X className="h-5 w-5" aria-hidden />
+        ) : (
+          <>
+            <MessageCircle className="h-5 w-5" aria-hidden />
+            <span className="text-sm">Ask a question</span>
+          </>
+        )}
       </button>
     </>
   )

@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { NewsletterForm } from "./newsletter-form"
+import { BLOG_URL } from "@/lib/site"
 
 const Mail = ({ className }: { className?: string }) => (
   <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -83,17 +84,23 @@ export function SiteFooter() {
             <div className="text-white/40 text-sm">
               © {new Date().getFullYear()} TechAccountingPro. All rights reserved.
             </div>
-            <div className="flex gap-8 text-sm">
-              <Link href="/#about" className="text-white/40 hover:text-white transition-colors">
+            <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm">
+              <Link href="/#about" className="text-white/60 hover:text-white transition-colors">
                 About Us
               </Link>
-              <Link href="/privacy" className="text-white/40 hover:text-white transition-colors">
+              <a href={BLOG_URL} target="_blank" rel="noopener" className="text-white/60 hover:text-white transition-colors">
+                Blog
+              </a>
+              <Link href="/templates" className="text-white/60 hover:text-white transition-colors">
+                Templates
+              </Link>
+              <Link href="/privacy" className="text-white/60 hover:text-white transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="/terms" className="text-white/40 hover:text-white transition-colors">
+              <Link href="/terms" className="text-white/60 hover:text-white transition-colors">
                 Terms of Service
               </Link>
-            </div>
+            </nav>
           </div>
         </div>
       </div>

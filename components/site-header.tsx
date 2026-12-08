@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { BOOKING_URL } from "@/lib/site"
+import { BLOG_URL, BOOKING_URL } from "@/lib/site"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 export function SiteHeader() {
@@ -47,6 +47,15 @@ export function SiteHeader() {
           </Link>
 
           <div className="flex items-center gap-3">
+            <a
+              href={BLOG_URL}
+              target="_blank"
+              rel="noopener"
+              className="hidden md:inline-flex px-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
+            >
+              Blog
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
             <ThemeToggle />
             <Button
               asChild

@@ -2,6 +2,9 @@
 
 > Technical accounting firm for digital companies: Web3 protocols, digital asset businesses, and AI startups. Big 4 (KPMG) trained, led by founder Andrei Belonogov (PhD, CPA, FCCA). US GAAP reporting, technical accounting memos, audit readiness, token accounting, and AI revenue and cost accounting, delivered on a subscription basis. Founded March 2022, headquartered in Louisville, KY, serving clients worldwide.
 
+## Homepage
+- [Homepage as Markdown](https://techaccountingpro.com/index.md): services, plans, process, and FAQ in plain Markdown. Also served at `/` when the request sends `Accept: text/markdown`.
+
 ## Services
 - [Services overview](https://techaccountingpro.com/#services): financial reporting, accounting strategy (ASC 606, including usage-based and credit-based AI pricing; going concern), technical accounting (business combinations, SAFEs, consolidation, software and AI model development cost capitalization, GPU and cloud compute commitments), technical crypto accounting (token grants, SAFTs, token compensation, staking, DAO/foundation consolidation), change management (IFRS to US GAAP, ERP conversion), process and governance.
 - [Subscription plans](https://techaccountingpro.com/#pricing)
@@ -14,5 +17,6 @@
 - [Technical accounting publication](https://blog.techaccountingpro.com/)
 
 ## Contact
+- [Book a 30-minute consultation](https://cal.com/andrew-belonogov/30min)
 - [Contact](https://techaccountingpro.com/contact)
 - Email: info@techaccountingpro.com
