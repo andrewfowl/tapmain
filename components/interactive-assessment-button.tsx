@@ -45,7 +45,7 @@ export default function InteractiveAssessmentButton() {
     <>
       <button
         type="button"
-        className="group inline-flex items-center gap-1.5 text-base font-medium text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
+        className="group inline-flex items-center gap-1.5 text-left text-base font-medium text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
         onClick={() => setIsOpen(true)}
       >
         Not sure where you stand? Take the risk assessment
