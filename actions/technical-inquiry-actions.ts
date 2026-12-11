@@ -5,7 +5,7 @@ import { cookies } from "next/headers"
 import { sendTechnicalInquiryEmails } from "@/lib/email"
 
 export async function submitTechnicalInquiry(formData: FormData) {
-  const cookieStore = cookies()
+  const cookieStore = await cookies()
 
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
     cookies: {
