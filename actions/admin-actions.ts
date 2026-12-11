@@ -333,7 +333,7 @@ export async function getAllCustomers() {
 }
 
 export async function getCustomerProjects(userId: string) {
-  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
+  const supabase = createClient()
 
   console.log("[v0] getCustomerProjects called for userId:", userId)
 
@@ -791,13 +791,7 @@ export async function getAllDeliverables() {
 }
 
 export async function getProjectsForDeliverableUpload() {
-  const supabase = createClient({
-    global: {
-      headers: {
-        Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
-      },
-    },
-  })
+  const supabase = createClient()
 
   const { data, error } = await supabase
     .from("customer_projects")
@@ -829,14 +823,17 @@ export async function getProjectsForDeliverableUpload() {
 }
 
 export async function getCustomerById(id: string) {
+  const sessionClient = createClient()
+  const {
+    data: { user },
+  } = await sessionClient.auth.getUser()
+  if (!user) return null
+
+  const { data: requester } = await sessionClient.from("profiles").select("role").eq("id", user.id).single()
+  if (requester?.role !== "admin") return null
+
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
-    cookies: {
-      get() {
-        return undefined
-      },
-      set() {},
-      remove() {},
-    },
+    auth: { persistSession: false, autoRefreshToken: false },
   })
 
   const { data: customer, error } = await supabase.from("profiles").select("*, subscriptions(*)").eq("id", id).single()

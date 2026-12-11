@@ -416,7 +416,7 @@ export function DataTableRowActions({
 }
 
 // Selection column helper
-export const selectionColumn: ColumnDef<any, any> = {
+export const getSelectionColumn = <TData,>(): ColumnDef<TData> => ({
   id: "select",
   header: ({ table }) => (
     <Checkbox
@@ -437,7 +437,7 @@ export const selectionColumn: ColumnDef<any, any> = {
   size: 40,
   enableSorting: false,
   enableHiding: false,
-}
+})
 
 // Status filter function
 export const statusFilterFn: FilterFn<any> = (row, columnId, filterValue: string[]) => {
