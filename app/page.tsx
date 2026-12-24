@@ -20,7 +20,6 @@ import { getPublishedResources } from "@/actions/resources-actions"
 import { AboutSection } from "@/components/about-section"
 import { JsonLd } from "@/lib/structured-data"
 import { LogoMarquee } from "@/components/logo-marquee"
-import { OpenChatButton } from "@/components/open-chat-button"
 import { faqs, whyChooseUs, howItWorks } from "@/lib/home-content"
 
 async function FeaturedSolutionsContent() {
@@ -86,7 +85,7 @@ async function ResourcesSection() {
           <div className="text-center mb-20">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Free Resources</h2>
             <p className="text-white/80 leading-relaxed max-w-2xl mx-auto">
-              Battle-tested templates and policies used by leading crypto companies. Download and use immediately.
+              Templates and policies we use with clients. Free to download and adapt.
             </p>
           </div>
         </AnimateOnScroll>
@@ -102,7 +101,7 @@ export default function HomePage() {
     { value: "100+", label: "Thought leadership publications" },
     { value: "15", label: "Years of experience" },
     { value: "35+", label: "Clients served" },
-    { value: "5.0", label: "Average client rating" },
+    { value: "5.0", label: "On Upwork, 17 reviews" },
   ]
   return (
     <main className="brand-headings bg-black min-h-screen">
@@ -114,14 +113,15 @@ export default function HomePage() {
             <div className="space-y-10">
               <AnimateOnScroll animation="fade-in-up">
                 <h1 className="font-display text-6xl md:text-7xl lg:text-8xl text-white leading-[0.92] tracking-wide text-balance">
-                  Technical accounting for digital companies
+                  Technical accounting for Web3 and AI companies
                 </h1>
               </AnimateOnScroll>
 
               <AnimateOnScroll animation="fade-in-up" delay={100}>
-                <p className="text-lg leading-relaxed text-white/85 max-w-lg">
-                  Big 4 expertise without the Big 4 price tag. We help Web3 protocols and AI startups get token grants,
-                  usage-based revenue, and first audits right under US GAAP.
+                <p className="text-lg leading-relaxed text-white/85 max-w-lg text-pretty">
+                  Former KPMG technical accountant Andrei Belonogov (PhD, CPA) writes the memos, schedules, and
+                  disclosures for token grants, usage-based revenue, and first audits, and walks your auditor through
+                  them.
                 </p>
               </AnimateOnScroll>
 
@@ -146,7 +146,6 @@ export default function HomePage() {
                   </div>
                   <div className="flex flex-col items-start gap-3">
                     <InteractiveAssessmentButton />
-                    <OpenChatButton />
                   </div>
                 </div>
               </AnimateOnScroll>
@@ -310,7 +309,7 @@ export default function HomePage() {
                     {[
                       "Technical accounting advisory",
                       "Monthly strategy call",
-                      "Email support (48hr response)",
+                      "Same-day response on Slack and email",
                       "Full template library access",
                     ].map((feature, i) => (
                       <li key={i} className="flex items-start gap-3">
@@ -350,8 +349,8 @@ export default function HomePage() {
                   <ul className="space-y-4 mb-10 flex-grow">
                     {[
                       "Everything in Starter",
-                      "Priority support (24hr response)",
                       "Weekly strategy calls",
+                      "Monthly reporting package within 48 hours",
                       "Custom template development",
                       "Audit preparation support",
                     ].map((feature, i) => (
@@ -389,8 +388,8 @@ export default function HomePage() {
                   <ul className="space-y-4 mb-10 flex-grow">
                     {[
                       "Everything in Growth",
-                      "Dedicated account manager",
-                      "Same-day priority support",
+                      "Direct line to Andrei",
+                      "Priority scheduling for deadline work",
                       "On-site workshops available",
                       "Board & investor presentations",
                     ].map((feature, i) => (

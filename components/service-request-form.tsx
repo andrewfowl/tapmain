@@ -55,7 +55,7 @@ export function ServiceRequestForm({ solutionId, solutionTitle }: ServiceRequest
       <CardHeader>
         <CardTitle>Get Started Today</CardTitle>
         <CardDescription>
-          Fill out the form below and we'll get back to you within 24 hours to discuss your{" "}
+          Fill out the form below and we'll get back to you the same day to discuss your{" "}
           {solutionTitle.toLowerCase()} needs.
         </CardDescription>
       </CardHeader>

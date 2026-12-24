@@ -82,7 +82,7 @@ export default function ContactForm() {
       <div className="text-center space-y-4">
         <h2 className="text-3xl md:text-4xl font-bold text-white">Get in touch</h2>
         <p className="text-white/80 text-lg max-w-xl mx-auto">
-          Tell us about your accounting question or upcoming audit. We reply within one business day.
+          Tell us about your accounting question or upcoming audit. We reply the same day.
         </p>
       </div>
 

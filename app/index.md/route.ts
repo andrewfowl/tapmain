@@ -9,28 +9,28 @@ const plans = [
     price: "$2,500/month",
     hours: "Up to 10 hours/month",
     fit: "Seed to Series A",
-    features: ["Technical accounting advisory", "Monthly strategy call", "Email support (48hr response)", "Full template library access"],
+    features: ["Technical accounting advisory", "Monthly strategy call", "Same-day response on Slack and email", "Full template library access"],
   },
   {
     name: "Growth",
     price: "$7,000/month",
     hours: "Up to 40 hours/month",
     fit: "Series A to B",
-    features: ["Everything in Starter", "Priority support (24hr response)", "Weekly strategy calls", "Custom template development", "Audit preparation support"],
+    features: ["Everything in Starter", "Weekly strategy calls", "Monthly reporting package within 48 hours", "Custom template development", "Audit preparation support"],
   },
   {
     name: "Scale",
     price: "$15,000/month",
     hours: "Up to 120 hours/month",
     fit: "Series B+ and public companies",
-    features: ["Everything in Growth", "Dedicated account manager", "Same-day priority support", "On-site workshops available", "Board & investor presentations"],
+    features: ["Everything in Growth", "Direct line to Andrei", "Priority scheduling for deadline work", "On-site workshops available", "Board & investor presentations"],
   },
 ]
 
 function buildMarkdown() {
-  return `# TechAccountingPro: Technical accounting for digital companies
+  return `# TechAccountingPro: Technical accounting for Web3 and AI companies
 
-> Big 4 expertise without the Big 4 price tag. TechAccountingPro helps Web3 protocols and AI startups get token grants, usage-based revenue, and first audits right under US GAAP. Led by a former KPMG PhD, CPA.
+> Former KPMG technical accountant Andrei Belonogov (PhD, CPA) writes the memos, schedules, and disclosures for token grants, usage-based revenue, and first audits, and walks your auditor through them. Same-day responses; financial statements in 3–7 days.
 
 - Website: ${SITE_URL}/
 - Book a consultation: ${BOOKING_URL}

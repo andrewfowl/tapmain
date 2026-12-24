@@ -32,7 +32,7 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
           {service && (
             <p className="text-xl text-corporate-600 mb-8 leading-relaxed">
               We've received your request for <strong>{decodeURIComponent(service)}</strong>. Our team will review your
-              information and get back to you within 24 hours.
+              information and get back to you the same day.
             </p>
           )}
 

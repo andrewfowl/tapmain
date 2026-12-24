@@ -10,8 +10,8 @@ interface Message {
 
 const messages: Message[] = [
   { id: 1, sender: "team", text: "How can we help you today?" },
-  { id: 2, sender: "client", text: "Can you prepare financial statements for our Series A?" },
-  { id: 3, sender: "team", text: "Absolutely. We'll have a draft ready within 48 hours." },
+  { id: 2, sender: "client", text: "Books are closed for November. When can we see the reporting package?" },
+  { id: 3, sender: "team", text: "You'll have it within 48 hours." },
 ]
 
 export function SlackChatAnimation() {
@@ -74,8 +74,9 @@ export function SlackChatAnimation() {
               via Slack.
             </h2>
             <p className="text-white/80 text-base md:text-lg leading-relaxed max-w-md">
-              Enjoy a dedicated Slack channel for real-time updates and collaboration. Plus, benefit from weekly
-              check-in calls to review progress and discuss your needs.
+              You get a dedicated Slack channel and a reply the same day. Monthly reporting packages land within 48
+              hours of close, and financial statements within 3–7 days. Strategy calls are monthly on Starter and
+              weekly on Growth and Scale.
             </p>
           </div>
 

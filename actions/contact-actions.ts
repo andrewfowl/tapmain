@@ -121,7 +121,7 @@ export async function submitContactForm(submission: ContactSubmission): Promise<
 
     return {
       success: true,
-      message: "Thank you for contacting us! We'll get back to you within 24 hours.",
+      message: "Thank you for contacting us! We'll get back to you the same day.",
     }
   } catch (error) {
     console.error("[v0] Contact form submission error:", error)

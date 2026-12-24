@@ -63,7 +63,7 @@ export const howItWorks = [
   {
     step: "2",
     title: "Send the request",
-    description: "Tell us what you need and when you need it. We reply within 24 hours with a scope and a delivery date.",
+    description: "Tell us what you need and when you need it. We reply the same day with a scope and a delivery date.",
   },
   {
     step: "3",

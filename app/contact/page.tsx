@@ -6,7 +6,7 @@ import { BOOKING_URL } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Contact a Crypto Technical Accountant",
   description:
-    "Talk to TechAccountingPro about US GAAP reporting, audit readiness, token compensation or a technical accounting memo. Replies within one business day.",
+    "Talk to TechAccountingPro about US GAAP reporting, audit readiness, token compensation or a technical accounting memo. Replies the same day.",
   alternates: { canonical: "/contact" },
 }
 
@@ -22,7 +22,7 @@ const CHANNELS = [
   {
     icon: Mail,
     title: "Email",
-    detail: "Replies within one business day",
+    detail: "Replies the same day",
     href: "mailto:info@techaccountingpro.com",
     label: "info@techaccountingpro.com",
   },
@@ -46,7 +46,7 @@ export default function ContactPage() {
           </h1>
           <p className="mt-6 text-lg md:text-xl text-white/70 max-w-2xl text-pretty">
             US GAAP reporting, audit readiness, token compensation or a technical memo. Tell us what you are working
-            on and we will reply within one business day.
+            on and we will reply the same day.
           </p>
         </div>
       </section>
