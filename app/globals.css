@@ -180,8 +180,9 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Fonts - Inter as per Framer reference */
-  --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
+  /* Body text: Univers Condensed (licensed files) with a free condensed stand-in. Headings keep Inter. */
+  --font-sans: "Univers Condensed", var(--font-body-condensed), "Arial Narrow", sans-serif;
+  --font-heading: var(--font-inter), "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
   --font-display: var(--font-bebas), "Bebas Neue", Impact, sans-serif;
 
@@ -197,6 +198,9 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-inter), "Inter", system-ui, sans-serif;
   }
 }
 

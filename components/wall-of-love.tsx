@@ -1,8 +1,6 @@
 "use client"
 
 import { AnimateOnScroll } from "@/components/animate-on-scroll"
-import { useState } from "react"
-import { Play } from "lucide-react"
 
 interface Testimonial {
   id: number
@@ -10,7 +8,6 @@ interface Testimonial {
   role: string
   company: string
   content: string
-  videoUrl?: string
 }
 
 const testimonials: Testimonial[] = [
@@ -20,7 +17,6 @@ const testimonials: Testimonial[] = [
     role: "CEO",
     company: "Litrivis CPA",
     content: "Andrei at Tech Accounting Pros provided excellent support on complex accounting issues and helped automate a key journal entry process for me. He’s a highly skilled technical accountant, exceptionally knowledgeable and consistently delivering reliable, high-quality work. Highly recommend.",
-    videoUrl: "/testimonial-video.mp4",
   },
   {
     id: 2,
@@ -69,74 +65,6 @@ const testimonials: Testimonial[] = [
       "I have worked with Andrei on multiple projects now, and couldn't be happier. This project involved technical accounting with regard to a complex lease, which I quickly learned Andrei has expertise in. He was highly communicative, explaining accounting concepts I was unfamiliar with and keeping me informed of the work being done. The resulting spreadsheet was clear, well-organized, and extremely helpful. I would absolutely work with Andrei again"
   },
 ]
-
-function VideoTestimonialCard({ testimonial }: { testimonial: Testimonial }) {
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [videoError, setVideoError] = useState(false)
-
-  const initials = testimonial.name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-
-  if (videoError || !testimonial.videoUrl) {
-    return <TestimonialCard testimonial={testimonial} />
-  }
-
-  return (
-    <div
-      className="bg-white/5 border border-white/10 hover:border-white/20 hover:bg-white/[0.07] transition-all duration-300 mb-4 overflow-hidden"
-      style={{ borderRadius: "var(--radius-card)" }}
-    >
-      <div className="relative aspect-video bg-black/50">
-        {!isPlaying ? (
-          <>
-            <video
-              src={testimonial.videoUrl}
-              className="w-full h-full object-cover"
-              preload="metadata"
-              onError={() => setVideoError(true)}
-              playsInline
-            />
-            <button
-              onClick={() => setIsPlaying(true)}
-              className="absolute inset-0 flex items-center justify-center bg-black/40 hover:bg-black/30 transition-colors group"
-              aria-label="Play video testimonial"
-            >
-              <div className="w-16 h-16 rounded-full bg-white/90 group-hover:bg-white flex items-center justify-center transition-all group-hover:scale-110">
-                <Play className="w-6 h-6 text-black ml-1" fill="currentColor" />
-              </div>
-            </button>
-          </>
-        ) : (
-          <video
-            src={testimonial.videoUrl}
-            className="w-full h-full object-cover"
-            controls
-            autoPlay
-            preload="auto"
-            onError={() => setVideoError(true)}
-            playsInline
-          />
-        )}
-      </div>
-
-      <div className="p-6">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-white/20 to-white/5 flex items-center justify-center text-white/80 text-sm font-medium">
-            {initials}
-          </div>
-          <div>
-            <p className="text-white font-medium text-sm">{testimonial.name}</p>
-            <p className="text-white/40 text-xs">
-              {testimonial.role}, {testimonial.company}
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   const initials = testimonial.name
@@ -193,13 +121,9 @@ function ScrollingColumn({
         className={`flex flex-col ${reverse ? "animate-scroll-down" : "animate-scroll-up"}`}
         style={{ animationDuration: `${speed}s` }}
       >
-        {duplicated.map((testimonial, index) =>
-          testimonial.videoUrl ? (
-            <VideoTestimonialCard key={`${testimonial.id}-${index}`} testimonial={testimonial} />
-          ) : (
-            <TestimonialCard key={`${testimonial.id}-${index}`} testimonial={testimonial} />
-          ),
-        )}
+        {duplicated.map((testimonial, index) => (
+          <TestimonialCard key={`${testimonial.id}-${index}`} testimonial={testimonial} />
+        ))}
       </div>
     </div>
   )

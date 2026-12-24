@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 }
 
 interface ThankYouPageProps {
-  searchParams: {
+  searchParams: Promise<{
     service?: string
     template?: string
-  }
+  }>
 }
 
-export default function ThankYouPage({ searchParams }: ThankYouPageProps) {
-  const { service, template } = searchParams
+export default async function ThankYouPage({ searchParams }: ThankYouPageProps) {
+  const { service, template } = await searchParams
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-corporate-50 to-white">

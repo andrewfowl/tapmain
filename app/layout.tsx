@@ -1,6 +1,6 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Bebas_Neue } from "next/font/google";
+import { Inter, JetBrains_Mono, Bebas_Neue, Roboto_Condensed } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
@@ -15,6 +15,13 @@ import { AttributionCapture } from "@/components/attribution-capture";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+// Free stand-in for Univers Condensed until licensed webfont files are added.
+const bodyCondensed = Roboto_Condensed({
+  subsets: ["latin"],
+  variable: "--font-body-condensed",
   display: "swap",
 });
 
@@ -98,24 +105,7 @@ export default function RootLayout({
           }}
         />
 
-        <Script
-          id="fb-pixel"
-          strategy="lazyOnload"
-          dangerouslySetInnerHTML={{
-            __html: `
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)n._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '756082456105844');
-            fbq('track', 'PageView');
-          `,
-          }}
-        />
+        {/* Meta Pixel (756082456105844) is initialized by the GTM-NVT9NSG container; a second inline init double-counts events. */}
         <noscript>
           <img
             height="1"
@@ -126,7 +116,7 @@ export default function RootLayout({
           />
         </noscript>
       </head>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} ${bebas.variable} font-sans`}>
+      <body className={`${inter.variable} ${bodyCondensed.variable} ${jetbrainsMono.variable} ${bebas.variable} font-sans`}>
         <JsonLd data={ORGANIZATION} />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
         <ClientAppWrapper>

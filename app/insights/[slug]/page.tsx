@@ -8,9 +8,9 @@ import { Badge } from "@/components/ui/badge"
 import { getInsightBySlug, getAllInsightSlugs } from "@/actions/insights-actions"
 
 interface InsightPageProps {
-  params: {
+  params: Promise<{
     slug: string
-  }
+  }>
 }
 
 export async function generateStaticParams() {
@@ -41,7 +41,8 @@ export async function generateMetadata({ params }: InsightPageProps): Promise<Me
 }
 
 export default async function InsightPage({ params }: InsightPageProps) {
-  const insight = await getInsightBySlug(params.slug)
+  const { slug } = await params
+  const insight = await getInsightBySlug(slug)
 
   if (!insight) {
     notFound()
