@@ -4,22 +4,9 @@ const logos = [
   { src: "/images/logos/figment-logo.svg", alt: "Figment", className: "" },
   { src: "/images/logos/akash-logo.svg", alt: "Akash", className: "" },
   { src: "/images/logos/aragon-logo.svg", alt: "Aragon", className: "light:invert" },
-  {
-    src: "/images/logos/pet-assure-logo.jpg",
-    alt: "Pet Assure",
-    className: "h-8! grayscale invert mix-blend-screen light:invert-0 light:mix-blend-multiply",
-  },
-  {
-    src: "/images/logos/ownify-logo.jpg",
-    alt: "Ownify",
-    className: "h-10! grayscale invert mix-blend-screen light:invert-0 light:mix-blend-multiply",
-  },
-  {
-    src: "/images/logos/the-ready-logo.jpg",
-    alt: "The Ready",
-    className:
-      "w-24! object-cover grayscale contrast-200 mix-blend-screen light:invert light:mix-blend-multiply",
-  },
+  { src: "/images/logos/rothco-logo.svg", alt: "Rothco", className: "light:invert" },
+  { src: "/images/logos/instruments-logo.png", alt: "Instruments", className: "h-8!" },
+  { src: "/images/logos/uhy-logo.svg", alt: "UHY International", className: "h-9! brightness-200 light:brightness-100" },
   { src: "/images/logos/synergy-logo.svg", alt: "Synergy", className: "h-8! brightness-0 invert light:invert-0" },
 ]
 
