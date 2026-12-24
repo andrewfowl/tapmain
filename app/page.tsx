@@ -100,7 +100,7 @@ export default function HomePage() {
     { value: "100+", label: "Thought leadership publications", href: "https://blog.techaccountingpro.com" },
     { value: "15", label: "Years of experience" },
     { value: "35+", label: "Clients served" },
-    { value: "5.0", label: "On Upwork, 17 reviews" },
+    { value: "5.0", label: "On Upwork, 17 reviews", href: "https://www.upwork.com/freelancers/~010fa895c4d77479f8?mp_source=share" },
   ]
   return (
     <main className="brand-headings bg-black min-h-screen">
@@ -152,7 +152,7 @@ export default function HomePage() {
               {/* Trusted By */}
               <AnimateOnScroll animation="fade-in" delay={400}>
                 <div className="pt-10">
-                  <p className="text-white/40 text-sm mb-6">Trusted by teams at</p>
+                  <p className="text-white/75 text-sm font-semibold uppercase tracking-widest mb-6">Trusted by teams at</p>
                   <LogoMarquee />
                 </div>
               </AnimateOnScroll>
@@ -184,7 +184,7 @@ export default function HomePage() {
                     <div className="text-3xl md:text-4xl font-bold text-white mb-2">{stat.value}</div>
                     <div className="text-white/70 text-sm text-balance underline decoration-white/30 underline-offset-4 group-hover:text-white group-hover:decoration-white">
                       {stat.label}
-                      <span className="sr-only"> (opens the blog in a new tab)</span>
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </div>
                   </a>
                 ) : (
