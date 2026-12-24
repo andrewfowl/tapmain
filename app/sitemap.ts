@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://techaccountingpro.com"
+  const baseUrl = "https://www.techaccountingpro.com"
 
   return [
     {
-      url: baseUrl,
+      url: `${baseUrl}/`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    { url: `${baseUrl}/checklist` },
+    { url: `${baseUrl}/templates` },
     {
       url: `${baseUrl}/terms`,
       lastModified: new Date(),
