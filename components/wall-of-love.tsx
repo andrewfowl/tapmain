@@ -6,7 +6,7 @@ interface Testimonial {
   id: number
   name: string
   role: string
-  company: string
+  company?: string
   content: string
 }
 
@@ -64,6 +64,19 @@ const testimonials: Testimonial[] = [
     content:
       "I have worked with Andrei on multiple projects now, and couldn't be happier. This project involved technical accounting with regard to a complex lease, which I quickly learned Andrei has expertise in. He was highly communicative, explaining accounting concepts I was unfamiliar with and keeping me informed of the work being done. The resulting spreadsheet was clear, well-organized, and extremely helpful. I would absolutely work with Andrei again"
   },
+  {
+    id: 8,
+    name: "Stephen",
+    role: "COO",
+    content:
+      "Andrei Belonogov was a tremendous help in converting our financial statements from IFRS to US GAAP and supporting us through the audit that followed. He combines deep technical knowledge of both frameworks with a practical, responsive approach. He worked through complex conversion issues carefully, explained the reasoning behind his conclusions, and coordinated smoothly with our auditors and internal team. He was always clear about scope and flexible about how best to support us. I'd recommend Andrei to any company navigating a GAAP conversion or preparing for an audit.",
+  },
+  {
+    id: 9,
+    name: "Brandon",
+    role: "COO",
+    content: "Always goes above and beyond to help and is well organized as well. We have enjoyed working with him.",
+  },
 ]
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
@@ -85,7 +98,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         <div>
           <p className="text-white font-medium text-sm">{testimonial.name}</p>
           <p className="text-white/40 text-xs">
-            {testimonial.role}, {testimonial.company}
+            {testimonial.company ? `${testimonial.role}, ${testimonial.company}` : testimonial.role}
           </p>
         </div>
       </div>
