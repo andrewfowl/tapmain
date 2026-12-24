@@ -4,9 +4,9 @@ const logos = [
   { src: "/images/logos/figment-logo.svg", alt: "Figment", className: "" },
   { src: "/images/logos/akash-logo.svg", alt: "Akash", className: "" },
   { src: "/images/logos/aragon-logo.svg", alt: "Aragon", className: "light:invert" },
-  { src: "/images/logos/rothco-logo.svg", alt: "Rothco", className: "light:invert" },
+  { src: "/images/logos/rothco-logo.svg", alt: "Rothco", className: "h-8! light:invert" },
   { src: "/images/logos/instruments-logo.png", alt: "Instruments", className: "h-8!" },
-  { src: "/images/logos/uhy-logo.svg", alt: "UHY International", className: "h-9! brightness-200 light:brightness-100" },
+  { src: "/images/logos/uhy-logo.svg", alt: "UHY International", className: "h-9! brightness-200 light:brightness-75" },
   { src: "/images/logos/synergy-logo.svg", alt: "Synergy", className: "h-8! brightness-0 invert light:invert-0" },
 ]
 
@@ -21,7 +21,7 @@ function LogoRow({ hidden = false }: { hidden?: boolean }) {
           <img
             src={logo.src || "/placeholder.svg"}
             alt={hidden ? "" : logo.alt}
-            className={`h-6 w-auto opacity-60 transition-opacity duration-300 hover:opacity-100 ${logo.className}`}
+            className={`h-6 w-auto opacity-60 grayscale transition-opacity duration-300 hover:opacity-100 ${logo.className}`}
           />
         </li>
       ))}
