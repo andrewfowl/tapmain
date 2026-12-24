@@ -14,7 +14,6 @@ import { AnimateOnScroll } from "@/components/animate-on-scroll"
 import { SlackChatAnimation } from "@/components/slack-chat-animation"
 import { ServicesSection } from "@/components/services-section"
 import { WallOfLove } from "@/components/wall-of-love"
-import { EngagementExample } from "@/components/engagement-example"
 import { BOOKING_URL } from "@/lib/site"
 import { getPublishedResources } from "@/actions/resources-actions"
 import { AboutSection } from "@/components/about-section"
@@ -108,9 +107,9 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative flex items-center justify-center overflow-hidden pt-24 lg:min-h-screen">
         <div className="relative max-w-6xl mx-auto px-6 lg:px-8 py-12 md:py-24 lg:py-32">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            {/* Left Column - Hero Content */}
-            <div className="space-y-10">
+          <div className="flex flex-col">
+            {/* Hero Content */}
+            <div className="max-w-4xl space-y-10">
               <AnimateOnScroll animation="fade-in-up">
                 <h1 className="font-display text-6xl md:text-7xl lg:text-8xl text-white leading-[0.92] tracking-wide text-balance">
                   Technical accounting for Web3 and AI companies
@@ -126,7 +125,8 @@ export default function HomePage() {
               </AnimateOnScroll>
 
               <AnimateOnScroll animation="fade-in-up" delay={200}>
-                <div className="flex flex-col sm:flex-row gap-4">
+                <div className="flex flex-col gap-4">
+                  <div className="flex flex-col sm:flex-row gap-4">
                     <Button
                       asChild
                       className="bg-brand text-brand-charcoal hover:bg-brand/90 rounded-full px-8 py-6 text-base font-semibold transition-colors"
@@ -142,6 +142,10 @@ export default function HomePage() {
                     >
                       <Link href="#pricing">See plans</Link>
                     </Button>
+                  </div>
+                  <div className="flex flex-col items-start gap-3">
+                    <InteractiveAssessmentButton />
+                  </div>
                 </div>
               </AnimateOnScroll>
 
@@ -153,11 +157,6 @@ export default function HomePage() {
                 </div>
               </AnimateOnScroll>
             </div>
-
-            {/* Right Column - Engagement example */}
-            <AnimateOnScroll animation="slide-in-right" delay={300}>
-              <EngagementExample />
-            </AnimateOnScroll>
           </div>
         </div>
       </section>
@@ -296,9 +295,6 @@ export default function HomePage() {
               <p className="text-white/80 leading-relaxed max-w-2xl mx-auto">
                 A fixed monthly price and a set number of hours. Change or cancel your plan at the start of any month.
               </p>
-              <div className="mt-6 flex justify-center">
-                <InteractiveAssessmentButton />
-              </div>
             </div>
           </AnimateOnScroll>
 
