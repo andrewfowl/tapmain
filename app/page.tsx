@@ -126,8 +126,7 @@ export default function HomePage() {
               </AnimateOnScroll>
 
               <AnimateOnScroll animation="fade-in-up" delay={200}>
-                <div className="flex flex-col gap-4">
-                  <div className="flex flex-col sm:flex-row gap-4">
+                <div className="flex flex-col sm:flex-row gap-4">
                     <Button
                       asChild
                       className="bg-brand text-brand-charcoal hover:bg-brand/90 rounded-full px-8 py-6 text-base font-semibold transition-colors"
@@ -143,10 +142,6 @@ export default function HomePage() {
                     >
                       <Link href="#pricing">See plans</Link>
                     </Button>
-                  </div>
-                  <div className="flex flex-col items-start gap-3">
-                    <InteractiveAssessmentButton />
-                  </div>
                 </div>
               </AnimateOnScroll>
 
@@ -301,6 +296,9 @@ export default function HomePage() {
               <p className="text-white/80 leading-relaxed max-w-2xl mx-auto">
                 A fixed monthly price and a set number of hours. Change or cancel your plan at the start of any month.
               </p>
+              <div className="mt-6 flex justify-center">
+                <InteractiveAssessmentButton />
+              </div>
             </div>
           </AnimateOnScroll>
 
