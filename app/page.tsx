@@ -119,7 +119,7 @@ export default function HomePage() {
 
               <AnimateOnScroll animation="fade-in-up" delay={100}>
                 <p className="text-lg leading-relaxed text-white/85 max-w-lg text-pretty">
-                  Former KPMG technical accountant Andrei Belonogov (PhD, CPA) writes the memos, schedules, and
+                  Former KPMG technical accountant Andrei Belonogov (PhD, FCCA) writes the memos, schedules, and
                   disclosures for token grants, usage-based revenue, and first audits, and walks your auditor through
                   them.
                 </p>

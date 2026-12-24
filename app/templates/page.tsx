@@ -8,7 +8,7 @@ import { TemplatesPageSkeleton } from "@/components/templates-page-skeleton"
 export const metadata: Metadata = {
   title: "Free Crypto Accounting Templates & Policies",
   description:
-    "Downloadable US GAAP accounting policy and memo templates for crypto and Web3 companies, written by a former KPMG CPA.",
+    "Downloadable US GAAP accounting policy and memo templates for crypto and Web3 companies, written by a former KPMG technical accountant.",
   alternates: { canonical: "/templates" },
 }
 

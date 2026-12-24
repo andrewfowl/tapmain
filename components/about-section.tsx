@@ -3,7 +3,7 @@ import { AnimateOnScroll } from "@/components/animate-on-scroll"
 const facts = [
   { label: "Founded", value: "March 2022" },
   { label: "Headquarters", value: "Louisville, KY" },
-  { label: "Credentials", value: "PhD, CPA, FCCA" },
+  { label: "Credentials", value: "PhD, FCCA" },
   { label: "Background", value: "KPMG · Big Four" },
 ]
 
@@ -75,7 +75,7 @@ export function AboutSection() {
             <div className="flex flex-col gap-6">
               <div>
                 <p className="text-2xl font-semibold text-white">Andrei Belonogov</p>
-                <p className="mt-1 text-white/50">PhD, CPA, FCCA · Founder</p>
+                <p className="mt-1 text-white/50">PhD, FCCA · Founder</p>
               </div>
               <div>
                 <p className="mb-3 text-sm text-white/60">Experience</p>

@@ -3,7 +3,7 @@ import { ArrowRight, Check } from "lucide-react"
 
 const STEPS = [
   "Inventory token grants, vesting schedules, and lockups",
-  "Set the classification and fair value approach",
+  "Classify each grant and choose the fair value method (lockups, discounts for lack of marketability)",
   "Deliver the ASC 718 memo, journal entries, and disclosures",
   "Walk the auditor through the position before fieldwork",
 ]
@@ -20,8 +20,8 @@ export function EngagementExample() {
         Token compensation for a venture-backed protocol heading into its first audit
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-white/80">
-        A representative engagement. The team had granted tokens to employees and advisors across several vesting structures, with no accounting
-        position documented.
+        The team had granted tokens to employees and advisors across several vesting structures, with no accounting position
+        documented.<sup className="ml-0.5 text-white/50">*</sup>
       </p>
 
       <ol className="mt-6 space-y-3">
@@ -59,6 +59,8 @@ export function EngagementExample() {
         Explore crypto accounting services
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>
+
+      <p className="mt-6 text-xs leading-relaxed text-white/50">* A representative engagement; details generalized.</p>
     </article>
   )
 }

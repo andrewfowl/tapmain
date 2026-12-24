@@ -7,7 +7,7 @@ export const FOUNDER = {
   "@id": `${SITE_URL}/#founder`,
   name: "Andrei Belonogov",
   jobTitle: "Founder",
-  honorificSuffix: "PhD, CPA, FCCA",
+  honorificSuffix: "PhD, FCCA",
   url: `${SITE_URL}/#about`,
   sameAs: ["https://www.linkedin.com/in/andrewbelonogov"],
   alumniOf: { "@type": "Organization", name: "KPMG" },

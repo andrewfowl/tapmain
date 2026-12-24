@@ -30,7 +30,7 @@ const plans = [
 function buildMarkdown() {
   return `# TechAccountingPro: Technical accounting for Web3 and AI companies
 
-> Former KPMG technical accountant Andrei Belonogov (PhD, CPA) writes the memos, schedules, and disclosures for token grants, usage-based revenue, and first audits, and walks your auditor through them. Same-day responses; financial statements in 3–7 days.
+> Former KPMG technical accountant Andrei Belonogov (PhD, FCCA) writes the memos, schedules, and disclosures for token grants, usage-based revenue, and first audits, and walks your auditor through them. Same-day responses; financial statements in 3–7 days.
 
 - Website: ${SITE_URL}/
 - Book a consultation: ${BOOKING_URL}
