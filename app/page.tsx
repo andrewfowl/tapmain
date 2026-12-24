@@ -97,8 +97,8 @@ async function ResourcesSection() {
 }
 
 export default function HomePage() {
-  const stats = [
-    { value: "100+", label: "Thought leadership publications" },
+  const stats: { value: string; label: string; href?: string }[] = [
+    { value: "100+", label: "Thought leadership publications", href: "https://blog.techaccountingpro.com" },
     { value: "15", label: "Years of experience" },
     { value: "35+", label: "Clients served" },
     { value: "5.0", label: "On Upwork, 17 reviews" },
@@ -180,10 +180,25 @@ export default function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
             {stats.map((stat, index) => (
               <AnimateOnScroll key={index} animation="scale-in" delay={index * 100}>
-                <div className="text-center">
-                  <div className="text-3xl md:text-4xl font-bold text-white mb-2">{stat.value}</div>
-                  <div className="text-white/70 text-sm text-balance">{stat.label}</div>
-                </div>
+                {stat.href ? (
+                  <a
+                    href={stat.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block text-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                  >
+                    <div className="text-3xl md:text-4xl font-bold text-white mb-2">{stat.value}</div>
+                    <div className="text-white/70 text-sm text-balance underline decoration-white/30 underline-offset-4 group-hover:text-white group-hover:decoration-white">
+                      {stat.label}
+                      <span className="sr-only"> (opens the blog in a new tab)</span>
+                    </div>
+                  </a>
+                ) : (
+                  <div className="text-center">
+                    <div className="text-3xl md:text-4xl font-bold text-white mb-2">{stat.value}</div>
+                    <div className="text-white/70 text-sm text-balance">{stat.label}</div>
+                  </div>
+                )}
               </AnimateOnScroll>
             ))}
           </div>
@@ -383,6 +398,9 @@ export default function HomePage() {
                   <div className="bg-white/5 rounded-lg p-5 mb-10">
                     <div className="text-lg font-medium text-white">Up to 120 hours/month</div>
                     <div className="text-sm text-white/40">Series B+ and public companies</div>
+                    <div className="text-sm text-white/60 mt-2">
+                      Limited to a few Scale clients at a time, so each gets Andrei&apos;s full attention.
+                    </div>
                   </div>
 
                   <ul className="space-y-4 mb-10 flex-grow">

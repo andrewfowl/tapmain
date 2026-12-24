@@ -50,7 +50,7 @@ export const whyChooseUs = [
   {
     title: "You work with the founder",
     description:
-      "Andrei handles every engagement himself. The person who researches your question is the person who explains the answer to your auditor.",
+      "Andrei handles every engagement himself. The person who researches your question is the person who explains the answer to your auditor. We sign an NDA before you share anything, and because we don't perform audits, working with us never creates an independence issue with your auditor.",
   },
 ]
 

@@ -8,6 +8,7 @@ import { BOOKING_URL } from "@/lib/site"
 import { Checkbox } from "@/components/ui/checkbox"
 import TechnicalInquiryForm from "./technical-inquiry-form"
 import { submitContactForm } from "@/actions/contact-actions"
+import { trackLead } from "@/lib/analytics"
 
 type ContactType = "general" | "technical"
 
@@ -45,6 +46,7 @@ export default function ContactForm() {
     setIsSubmitting(false)
 
     if (result.success) {
+      trackLead("contact_form")
       setSubmitMessage({
         type: "success",
         text: result.message,
@@ -82,7 +84,7 @@ export default function ContactForm() {
       <div className="text-center space-y-4">
         <h2 className="text-3xl md:text-4xl font-bold text-white">Get in touch</h2>
         <p className="text-white/80 text-lg max-w-xl mx-auto">
-          Tell us about your accounting question or upcoming audit. We reply the same day.
+          Tell us about your accounting question or upcoming audit.
         </p>
       </div>
 
@@ -260,7 +262,7 @@ export default function ContactForm() {
               className="bg-white text-black hover:bg-white/90 rounded-full px-8 font-medium transition-all hover:scale-105"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Sending..." : "Send Message"}
+              {isSubmitting ? "Sending..." : "Send my question"}
             </Button>
             <Button
               type="button"
@@ -270,7 +272,7 @@ export default function ContactForm() {
               asChild
             >
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-                Book a Meeting
+                Book a meeting
               </a>
             </Button>
           </div>

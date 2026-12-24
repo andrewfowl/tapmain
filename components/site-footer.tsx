@@ -47,8 +47,8 @@ export function SiteFooter() {
               <span className="text-2xl font-bold tracking-tight uppercase">TechAccountingPro</span>
             </Link>
             <p className="text-white/60 mb-8 max-w-lg leading-relaxed">
-              Technical accounting and financial reporting for Web3 and AI companies. Big 4 experience, delivered by
-              the founder on a monthly plan.
+              Technical accounting and financial reporting for Web3 and AI companies. Delivered by founder Andrei
+              Belonogov, a former KPMG technical accountant, on a monthly plan.
             </p>
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-3">

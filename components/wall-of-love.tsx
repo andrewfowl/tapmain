@@ -49,14 +49,6 @@ const testimonials: Testimonial[] = [
     content: "[TAP] was a pleasure to work with. Very thorough and complete reporting for my crypto transactions. I fully intend to work with him again in the future!"
   },
   {
-    id: 6,
-    name: "Dan G",
-    role: "Founder",
-    company: "Self-employed",
-    content:
-      "Andrei was a pleasure to work with. Very thorough and complete reporting for my crypto transactions. I fully intend to work with him again in the future!"
-  },
-  {
     id: 7,
     name: "Lea M",
     role: "Founder",

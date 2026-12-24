@@ -8,7 +8,7 @@ import { CHAT_LIMITS, CHAT_RESOURCES, type ChatResourceId } from "@/lib/chat-res
 import { useSpeechInput } from "@/hooks/use-speech-input"
 
 const GREETING =
-  "Hi, I'm the TechAccountingPro assistant. We bring Big 4 accounting expertise to crypto and Web3 startups. What are you working on?"
+  "Hi, I'm the TechAccountingPro assistant. We handle technical accounting for Web3 and AI companies, led by former KPMG technical accountant Andrei Belonogov. What are you working on?"
 
 const STARTERS = [
   { label: "Getting audit-ready", message: "We need to get ready for an audit." },
