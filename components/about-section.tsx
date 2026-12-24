@@ -45,14 +45,13 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 export function AboutSection() {
   return (
     <section id="about" className="scroll-mt-20 bg-card py-32">
-      <div className="mx-auto max-w-5xl px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <AnimateOnScroll animation="fade-in-up">
-          <div className="mb-16 max-w-3xl">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-white/40">About us</p>
-            <h2 className="text-balance text-3xl font-bold text-white md:text-4xl">
+          <div className="mb-16 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <h2 className="text-balance text-3xl font-bold text-white md:text-4xl lg:col-span-7">
               Complex accounting questions, answered with reporting you can explain.
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-white/60">
+            <p className="text-pretty text-lg leading-relaxed text-white/75 lg:col-span-5">
               TechAccountingPro is an independent technical accounting and financial reporting practice for digital
               companies: Web3 protocols, AI startups, and the software businesses around them. We connect accounting
               research with the documentation, calculations, and implementation needed to move forward.
@@ -64,7 +63,7 @@ export function AboutSection() {
           <dl className="mb-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-4">
             {facts.map((fact) => (
               <div key={fact.label} className="flex flex-col gap-1 bg-card p-6">
-                <dt className="text-xs uppercase tracking-wider text-white/40">{fact.label}</dt>
+                <dt className="text-sm text-white/60">{fact.label}</dt>
                 <dd className="text-lg font-semibold text-white">{fact.value}</dd>
               </div>
             ))}
@@ -79,7 +78,7 @@ export function AboutSection() {
                 <p className="mt-1 text-white/50">PhD, CPA, FCCA · Founder</p>
               </div>
               <div>
-                <p className="mb-3 text-xs uppercase tracking-wider text-white/40">Experience</p>
+                <p className="mb-3 text-sm text-white/60">Experience</p>
                 <ul className="flex flex-wrap gap-2">
                   {experience.map((item) => (
                     <li key={item} className="rounded-full border border-white/15 px-3 py-1 text-sm text-white/80">

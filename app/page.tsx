@@ -34,7 +34,7 @@ async function NewsSection() {
 
   return (
     <section className="py-32 bg-black" id="news">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <AnimateOnScroll animation="fade-in-up">
           <div className="text-center mb-20">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">News and Insights</h2>
@@ -81,7 +81,7 @@ async function ResourcesSection() {
 
   return (
     <section className="py-32 bg-card">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <AnimateOnScroll animation="fade-in-up">
           <div className="text-center mb-20">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Free Resources</h2>
@@ -107,8 +107,8 @@ export default function HomePage() {
   return (
     <main className="brand-headings bg-black min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24">
-        <div className="relative max-w-5xl mx-auto px-6 lg:px-8 py-32">
+      <section className="relative flex items-center justify-center overflow-hidden pt-24 lg:min-h-screen">
+        <div className="relative max-w-6xl mx-auto px-6 lg:px-8 py-12 md:py-24 lg:py-32">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             {/* Left Column - Hero Content */}
             <div className="space-y-10">
@@ -169,21 +169,21 @@ export default function HomePage() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-32 bg-black border-y border-white/10">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+      <section className="py-20 md:py-32 bg-black border-y border-white/10">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <AnimateOnScroll animation="fade-in-up">
-            <div className="text-center mb-16">
+            <div className="text-center mb-12 md:mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Our track record</h2>
               <p className="text-white/80 leading-relaxed max-w-2xl mx-auto">Since founding the practice in March 2022.</p>
             </div>
           </AnimateOnScroll>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
             {stats.map((stat, index) => (
               <AnimateOnScroll key={index} animation="scale-in" delay={index * 100}>
                 <div className="text-center">
-                  <div className="text-3xl md:text-4xl font-bold text-white mb-3">{stat.value}</div>
-                  <div className="text-white/40 text-sm">{stat.label}</div>
+                  <div className="text-3xl md:text-4xl font-bold text-white mb-2">{stat.value}</div>
+                  <div className="text-white/70 text-sm text-balance">{stat.label}</div>
                 </div>
               </AnimateOnScroll>
             ))}
@@ -193,7 +193,7 @@ export default function HomePage() {
 
       {/* Services Section */}
       <section className="py-32 bg-black" id="services">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <AnimateOnScroll animation="fade-in-up">
             <div className="max-w-3xl mb-20">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 text-balance">
@@ -221,7 +221,7 @@ export default function HomePage() {
 
       {/* Why Choose Us */}
       <section className="py-32 bg-black">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <AnimateOnScroll animation="fade-in-up">
             <div className="text-center mb-20">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Why teams choose us</h2>
@@ -245,7 +245,7 @@ export default function HomePage() {
 
       {/* How It Works */}
       <section className="py-32 bg-card">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <AnimateOnScroll animation="fade-in-up">
             <div className="max-w-2xl mb-20">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">How it works</h2>
@@ -280,7 +280,7 @@ export default function HomePage() {
 
       {/* Pricing */}
       <section className="py-32 bg-card" id="pricing">
-        <div className="max-w-6xl mx-auto px-4 lg:px-6">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <AnimateOnScroll animation="fade-in-up">
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Subscription plans</h2>
@@ -290,7 +290,7 @@ export default function HomePage() {
             </div>
           </AnimateOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mx-auto grid max-w-xl grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-3 lg:gap-6">
             {/* Basic Plan */}
             <AnimateOnScroll animation="fade-in-up" delay={0}>
               <Card className="bg-black border border-white/10 hover:border-white/20 transition-all duration-300 h-full">
@@ -314,7 +314,7 @@ export default function HomePage() {
                       "Full template library access",
                     ].map((feature, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-white/60 mt-0.5" />
+                        <Check className="w-5 h-5 shrink-0 text-white/60 mt-0.5" aria-hidden="true" />
                         <span className="text-white/70">{feature}</span>
                       </li>
                     ))}
@@ -356,7 +356,7 @@ export default function HomePage() {
                       "Audit preparation support",
                     ].map((feature, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-black/60 mt-0.5" />
+                        <Check className="w-5 h-5 shrink-0 text-black/60 mt-0.5" aria-hidden="true" />
                         <span className="text-black/70">{feature}</span>
                       </li>
                     ))}
@@ -395,7 +395,7 @@ export default function HomePage() {
                       "Board & investor presentations",
                     ].map((feature, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-white/60 mt-0.5" />
+                        <Check className="w-5 h-5 shrink-0 text-white/60 mt-0.5" aria-hidden="true" />
                         <span className="text-white/70">{feature}</span>
                       </li>
                     ))}
@@ -525,7 +525,7 @@ export default function HomePage() {
 
       {/* Contact Section */}
       <section className="py-32 bg-black" id="Contact">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <ContactForm />
         </div>
       </section>

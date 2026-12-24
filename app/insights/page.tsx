@@ -14,7 +14,7 @@ export default async function InsightsPage() {
 
   return (
     <div className="bg-black pt-32 pb-24">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Insights</h1>
         <p className="text-white/60 max-w-2xl mb-16">
           Practical guidance on technical accounting for crypto and digital asset companies.

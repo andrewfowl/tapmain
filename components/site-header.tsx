@@ -32,7 +32,7 @@ export function SiteHeader() {
         isScrolled ? "bg-black/95 border-white/10" : "bg-transparent border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3" aria-label="TechAccountingPro home">
             <span

@@ -39,7 +39,7 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-black text-white pt-20 pb-10 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 pb-16">
           {/* Company Info */}
           <div className="lg:col-span-2">

@@ -64,7 +64,7 @@ export function SlackChatAnimation() {
 
   return (
     <section className="py-20 md:py-28 bg-[#0f0f0f]" ref={containerRef}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Left side - Text content */}
           <div>

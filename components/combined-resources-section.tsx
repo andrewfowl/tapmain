@@ -89,18 +89,18 @@ export default function CombinedResourcesSection({ resources }: CombinedResource
       <div className="space-y-2">
         {visibleResources.map((item, index) => (
           <AnimateOnScroll key={item.id} animation="fade-in-up" delay={index * 50}>
-            <div className="flex items-center justify-between py-4 px-5 bg-white/5 hover:bg-white/[0.07] transition-colors duration-200 group">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-col gap-3 py-4 px-5 bg-white/5 hover:bg-white/[0.07] transition-colors duration-200 group sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="text-white/80 group-hover:text-white transition-colors duration-200">
                   {item.title}
                 </span>
-                <span className="text-xs text-white/30 bg-white/5 px-2 py-0.5 rounded">{getTypeLabel(item.type)}</span>
+                <span className="text-xs text-white/60 bg-white/5 px-2 py-0.5 rounded">{getTypeLabel(item.type)}</span>
               </div>
 
               <Button
                 variant="ghost"
                 size="sm"
-                className="bg-white/5 hover:bg-white/10 text-white/60 hover:text-white border-0 px-4 py-2 transition-all duration-200"
+                className="self-start shrink-0 sm:self-auto bg-white/5 hover:bg-white/10 text-white/60 hover:text-white border-0 px-4 py-2 transition-all duration-200"
                 onClick={() => handleDownloadClick(item.title, item.description, item.downloadUrl)}
               >
                 <DownloadIcon />

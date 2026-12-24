@@ -39,7 +39,7 @@ export default function ContactPage() {
   return (
     <main className="bg-black text-white">
       <section className="pt-32 pb-12 md:pt-40">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <p className="text-sm font-mono uppercase tracking-wider text-white/50">Contact</p>
           <h1 className="mt-4 text-4xl md:text-6xl font-bold text-balance">
             Talk to a crypto technical accountant
@@ -52,7 +52,7 @@ export default function ContactPage() {
       </section>
 
       <section aria-label="Ways to reach us" className="pb-8">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {CHANNELS.map(({ icon: Icon, title, detail, href, label, external }) => (
               <li key={title} className="rounded-lg border border-white/10 bg-white/5 p-6 flex flex-col gap-3">
@@ -79,7 +79,7 @@ export default function ContactPage() {
       </section>
 
       <section id="contact-form" className="pb-32 scroll-mt-24">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <ContactForm />
         </div>
       </section>

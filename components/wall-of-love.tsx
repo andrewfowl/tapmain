@@ -210,7 +210,7 @@ export function WallOfLove() {
 
   return (
     <section className="py-24 bg-background overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-16">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8 mb-16">
         <AnimateOnScroll animation="fade-in-up">
           <div className="text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Wall of Love</h2>
