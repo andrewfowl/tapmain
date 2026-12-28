@@ -153,7 +153,7 @@ export function WallOfLove() {
               rel="noopener noreferrer"
               className="mt-8 inline-flex items-center gap-3 rounded-full border border-border bg-card px-5 py-2.5 text-card-foreground transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="flex items-center gap-0.5 text-primary" aria-hidden="true">
+              <span className="flex items-center gap-0.5 text-brand" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-current" />
                 ))}
