@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowUpRight, Star } from "lucide-react"
 import { AnimateOnScroll } from "@/components/animate-on-scroll"
 
 interface Testimonial {
@@ -146,6 +147,22 @@ export function WallOfLove() {
             <p className="text-white/60 text-lg max-w-2xl mx-auto">
               See what finance leaders at digital assets companies are saying about working with us.
             </p>
+            <a
+              href="https://www.upwork.com/freelancers/~010fa895c4d77479f8?mp_source=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-3 rounded-full border border-border bg-card px-5 py-2.5 text-card-foreground transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span className="flex items-center gap-0.5 text-primary" aria-hidden="true">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-current" />
+                ))}
+              </span>
+              <span className="text-sm font-semibold">5.0 on Upwork</span>
+              <span className="text-sm text-muted-foreground">17 reviews</span>
+              <ArrowUpRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              <span className="sr-only">(opens Upwork profile in a new tab)</span>
+            </a>
           </div>
         </AnimateOnScroll>
       </div>
