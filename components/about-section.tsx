@@ -1,4 +1,12 @@
+import Image from "next/image"
 import { AnimateOnScroll } from "@/components/animate-on-scroll"
+
+const credentials = [
+  { title: "CPA, Kentucky", detail: "Certified Public Accountant, licensed individually in Kentucky" },
+  { title: "FCCA", detail: "Fellow of the Association of Chartered Certified Accountants" },
+  { title: "PhD", detail: "Doctorate in accounting and statistics, 2016" },
+  { title: "Author", detail: "Two books and a technical accounting publication" },
+]
 
 const facts = [
   { label: "Founded", value: "March 2022" },
@@ -72,11 +80,32 @@ export function AboutSection() {
 
         <div className="grid grid-cols-1 gap-12 md:grid-cols-5">
           <AnimateOnScroll animation="fade-in-up" className="md:col-span-2">
-            <div className="flex flex-col gap-6">
-              <div>
-                <p className="text-2xl font-semibold text-white">Andrei Belonogov</p>
-                <p className="mt-1 text-white/50">PhD, CPA, FCCA · Founder</p>
+            <div className="flex flex-col gap-8">
+              <div className="flex items-center gap-5">
+                <Image
+                  src="/images/andrei-belonogov.webp"
+                  alt="Portrait of Andrei Belonogov"
+                  width={112}
+                  height={112}
+                  loading="eager"
+                  decoding="async"
+                  className="size-24 shrink-0 rounded-full md:size-28"
+                />
+                <div>
+                  <p className="text-2xl font-semibold text-white">Andrei Belonogov</p>
+                  <p className="mt-1 text-white/60">Founder, TechAccountingPro</p>
+                </div>
               </div>
+
+              <dl className="flex flex-col gap-3 text-sm">
+                {credentials.map((item) => (
+                  <div key={item.title} className="flex flex-col gap-0.5">
+                    <dt className="font-semibold text-white">{item.title}</dt>
+                    <dd className="leading-relaxed text-white/60">{item.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+
               <div>
                 <p className="mb-3 text-sm text-white/60">Experience</p>
                 <ul className="flex flex-wrap gap-2">
@@ -87,9 +116,9 @@ export function AboutSection() {
                   ))}
                 </ul>
               </div>
-              <p className="text-sm text-white/50">
-                Licensed CPA and FCCA, with a doctorate in accounting and statistics (2016). Author of two books and a
-                technical accounting publication.
+              <p className="text-sm leading-relaxed text-white/50">
+                {"Andrei's"} CPA license is held by him individually. TechAccountingPro is a technical accounting
+                practice, not a CPA firm, and does not perform audit or attest services.
               </p>
             </div>
           </AnimateOnScroll>
