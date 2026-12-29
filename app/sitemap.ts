@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 import { createStaticClient } from "@/lib/supabase/server"
 import { SERVICES } from "@/lib/services"
 
-const baseUrl = "https://techaccountingpro.com"
+const baseUrl = "https://www.techaccountingpro.com"
 
 export const revalidate = 3600
 
@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [insights, news] = await Promise.all([getPublished("insights"), getPublished("news")])
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: baseUrl, changeFrequency: "weekly", priority: 1 },
+    { url: `${baseUrl}/`, changeFrequency: "weekly", priority: 1 },
     ...SERVICES.map((s) => ({
       url: `${baseUrl}/services/${s.slug}`,
       changeFrequency: "monthly" as const,
@@ -24,9 +24,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/insights`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${baseUrl}/checklist`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/templates`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/terms`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${baseUrl}/privacy`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/terms`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${baseUrl}/privacy`, changeFrequency: "yearly", priority: 0.3 },
   ]
 
   return [
