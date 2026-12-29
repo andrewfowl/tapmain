@@ -91,6 +91,12 @@ export function SiteFooter() {
               <a href={BLOG_URL} target="_blank" rel="noopener" className="text-white/60 hover:text-white transition-colors">
                 Blog
               </a>
+              <Link href="/checklist" className="text-white/60 hover:text-white transition-colors">
+                Audit Readiness Checklist
+              </Link>
+              <Link href="/contact/technical-inquiry" className="text-white/60 hover:text-white transition-colors">
+                Technical Inquiry
+              </Link>
               <Link href="/templates" className="text-white/60 hover:text-white transition-colors">
                 Templates
               </Link>
