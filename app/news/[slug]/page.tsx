@@ -4,11 +4,12 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
+import { sanitizeArticleHtml } from "@/lib/sanitize-html"
 
 interface NewsPageProps {
-  params: {
+  params: Promise<{
     slug: string
-  }
+  }>
 }
 
 async function getNewsBySlug(slug: string) {
@@ -38,7 +39,8 @@ export async function generateMetadata({ params }: NewsPageProps): Promise<Metad
 }
 
 export default async function NewsPage({ params }: NewsPageProps) {
-  const news = await getNewsBySlug(params.slug)
+  const { slug } = await params
+  const news = await getNewsBySlug(slug)
 
   if (!news) {
     notFound()
@@ -87,7 +89,7 @@ export default async function NewsPage({ params }: NewsPageProps) {
 
           {/* Article Content */}
           <div className="prose prose-lg prose-corporate max-w-none">
-            <div dangerouslySetInnerHTML={{ __html: news.content }} />
+            <div dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(news.content) }} />
           </div>
 
           {/* Back to Updates */}

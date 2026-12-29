@@ -1,10 +1,57 @@
 "use server"
 
 import { createServerClient } from "@supabase/ssr"
-import { cookies } from "next/headers"
+import { cookies, headers } from "next/headers"
 import { sendTechnicalInquiryEmails } from "@/lib/email"
 
+const MAX_INQUIRIES_PER_HOUR = 3
+const EMAIL_PATTERN = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/
+const FIELD_LIMITS: Record<string, number> = {
+  title: 50,
+  firstName: 100,
+  lastName: 100,
+  email: 254,
+  phone: 50,
+  position: 150,
+  company: 200,
+  subject: 200,
+  subcategory: 200,
+}
+const LONG_TEXT_LIMIT = 10000
+
+function field(formData: FormData, name: string): string {
+  const value = formData.get(name)
+  return typeof value === "string" ? value.trim() : ""
+}
+
 export async function submitTechnicalInquiry(formData: FormData) {
+  // Bots fill every field, including this hidden one, which real visitors never see.
+  if (field(formData, "website")) {
+    return { success: false, error: "Invalid submission" }
+  }
+
+  const email = field(formData, "email")
+  if (!field(formData, "firstName") || !field(formData, "lastName") || !email) {
+    return { success: false, error: "Please fill in all required fields" }
+  }
+  if (!EMAIL_PATTERN.test(email)) {
+    return { success: false, error: "Please provide a valid email address" }
+  }
+  for (const [name, limit] of Object.entries(FIELD_LIMITS)) {
+    if (field(formData, name).length > limit) return { success: false, error: `The ${name} field is too long` }
+  }
+  for (const [name, value] of formData.entries()) {
+    if (typeof value === "string" && value.length > LONG_TEXT_LIMIT) {
+      return { success: false, error: `The ${name} field is too long` }
+    }
+  }
+
+  const headersList = await headers()
+  const ipAddress = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || headersList.get("x-real-ip") || ""
+  if (!ipAddress) {
+    return { success: false, error: "We couldn't verify your request. Please email info@techaccountingpro.com." }
+  }
+
   const cookieStore = await cookies()
 
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
@@ -16,11 +63,27 @@ export async function submitTechnicalInquiry(formData: FormData) {
   })
 
   try {
+    const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString()
+    const { count, error: rateError } = await supabase
+      .from("technical_inquiries")
+      .select("id", { count: "exact", head: true })
+      .eq("ip_address", ipAddress)
+      .gte("created_at", oneHourAgo)
+
+    if (rateError) {
+      console.error("Rate limit check failed:", rateError)
+      return { success: false, error: "Please try again in a few minutes." }
+    }
+    if ((count ?? 0) >= MAX_INQUIRIES_PER_HOUR) {
+      return { success: false, error: "Too many submissions. Please try again later." }
+    }
+
     const inquiryData = {
+      ip_address: ipAddress,
       title: formData.get("title") as string,
       first_name: formData.get("firstName") as string,
       last_name: formData.get("lastName") as string,
-      email: formData.get("email") as string,
+      email: email.toLowerCase(),
       phone: (formData.get("phone") as string) || null,
       position: formData.get("position") as string,
       company: formData.get("company") as string,

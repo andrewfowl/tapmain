@@ -1,5 +1,6 @@
 "use server"
 
+import { createClient as createAdminClient } from "@supabase/supabase-js"
 import { createClient } from "@/lib/supabase/server"
 import { headers } from "next/headers"
 import { getAttribution } from "@/lib/attribution"
@@ -20,19 +21,30 @@ interface SubmissionResult {
   message: string
 }
 
-// Simple rate limiting check - max 3 submissions per IP per hour
+const MAX_SUBMISSIONS_PER_HOUR = 3
+
+// Uses the service role because RLS hides service_requests from anonymous visitors,
+// which would make the count always 0.
 async function checkRateLimit(ipAddress: string): Promise<boolean> {
-  const supabase = await createClient()
+  if (ipAddress === "unknown") return false
+
+  const admin = createAdminClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  })
   const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString()
 
-  const { data, error } = await supabase.from("service_requests").select("id").gte("created_at", oneHourAgo)
+  const { count, error } = await admin
+    .from("service_requests")
+    .select("id", { count: "exact", head: true })
+    .eq("ip_address", ipAddress)
+    .gte("created_at", oneHourAgo)
 
   if (error) {
     console.error("[v0] Rate limit check error:", error)
-    return true // Allow on error to not block legitimate users
+    return false
   }
 
-  return (data?.length || 0) < 5
+  return (count ?? 0) < MAX_SUBMISSIONS_PER_HOUR
 }
 
 export async function submitContactForm(submission: ContactSubmission): Promise<SubmissionResult> {
@@ -107,6 +119,7 @@ export async function submitContactForm(submission: ContactSubmission): Promise<
       company: submission.company?.trim() || null,
       message: fullMessage.trim(),
       solution_id: null, // General contact, not related to a specific solution
+      ip_address: ipAddress,
     })
 
     if (error) {

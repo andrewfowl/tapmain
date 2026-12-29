@@ -6,6 +6,7 @@ import { ArrowLeft, Calendar, Clock, Share2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { getInsightBySlug, getAllInsightSlugs } from "@/actions/insights-actions"
+import { sanitizeArticleHtml } from "@/lib/sanitize-html"
 
 interface InsightPageProps {
   params: Promise<{
@@ -142,7 +143,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
         <div className="corporate-container">
           <div className="max-w-4xl mx-auto">
             <div className="prose prose-lg prose-corporate max-w-none">
-              <div dangerouslySetInnerHTML={{ __html: insight.content }} />
+              <div dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(insight.content) }} />
             </div>
           </div>
         </div>

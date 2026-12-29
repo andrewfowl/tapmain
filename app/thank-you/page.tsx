@@ -31,14 +31,14 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
 
           {service && (
             <p className="text-xl text-corporate-600 mb-8 leading-relaxed">
-              We've received your request for <strong>{decodeURIComponent(service)}</strong>. Our team will review your
+              We've received your request for <strong>{service}</strong>. Our team will review your
               information and get back to you the same day.
             </p>
           )}
 
           {template && (
             <p className="text-xl text-corporate-600 mb-8 leading-relaxed">
-              Your download of <strong>{decodeURIComponent(template)}</strong> should begin shortly. If it doesn't start
+              Your download of <strong>{template}</strong> should begin shortly. If it doesn't start
               automatically, please check your downloads folder.
             </p>
           )}

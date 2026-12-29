@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { Check, AlertTriangle, AlertCircle, HelpCircle, Calendar, Mail, Loader2, ChevronDown } from "lucide-react"
 import Link from "next/link"
@@ -241,14 +241,18 @@ export function RiskAssessment({ onClose }: RiskAssessmentProps) {
   const progress = ((currentQuestionIndex + 1) / questions.length) * 100
   const isComplete = currentQuestionIndex >= questions.length - 1 && answers[currentQuestion?.id]
 
+  const advancingRef = useRef(false)
+
   const handleAnswer = (answer: Answer) => {
-    if (!currentQuestion) return
+    if (!currentQuestion || advancingRef.current) return
 
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: answer }))
 
     if (currentQuestionIndex < questions.length - 1) {
+      advancingRef.current = true
       setTimeout(() => {
         setCurrentQuestionIndex((prev) => prev + 1)
+        advancingRef.current = false
       }, 300)
     }
   }
