@@ -119,7 +119,7 @@ export default function HomePage() {
 
               <AnimateOnScroll animation="fade-in-up" delay={100}>
                 <p className="text-lg leading-relaxed text-white/85 max-w-lg text-pretty">
-                  Former KPMG technical accountant Andrei Belonogov (PhD, CPA, FCCA) writes the memos, schedules, and
+                  Former Big 4 technical accountant Andrei Belonogov (PhD, CPA, FCCA) writes the memos, schedules, and
                   disclosures for token grants, usage-based revenue, and first audits, and walks your auditor through
                   them.
                 </p>
@@ -148,6 +148,7 @@ export default function HomePage() {
                     <InteractiveAssessmentButton />
                     <Link
                       href="/checklist"
+                data-entry-point="hero_checklist"
                       className="group inline-flex items-center gap-1.5 text-base font-medium text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
                     >
                       First audit coming up? Use the free readiness checklist
@@ -501,7 +502,7 @@ export default function HomePage() {
                     variant="ghost"
                     className="w-full sm:w-auto text-white hover:bg-white/10 hover:text-white rounded-full px-8"
                   >
-                    <Link href="/contact/technical-inquiry">Or send one question in writing</Link>
+                    <Link href="/contact/technical-inquiry" data-entry-point="project_block_inquiry">Or send one question in writing</Link>
                   </Button>
                 </div>
               </CardContent>

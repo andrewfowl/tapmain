@@ -6,7 +6,7 @@ import TechnicalInquiryForm from "@/components/technical-inquiry-form"
 export const metadata: Metadata = {
   title: "Submit a Technical Accounting Inquiry",
   description:
-    "Send a detailed US GAAP or IFRS question to former KPMG technical accountant Andrei Belonogov. Get a written response within 2 to 3 business days.",
+    "Send a detailed US GAAP or IFRS question to former Big 4 technical accountant Andrei Belonogov. Get a written response within 2 to 3 business days.",
   alternates: { canonical: "/contact/technical-inquiry" },
 }
 

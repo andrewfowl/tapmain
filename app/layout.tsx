@@ -11,6 +11,7 @@ import { GrainOverlay } from "@/components/grain-overlay";
 import ClientAppWrapper from "@/components/client-app-wrapper";
 import { JsonLd, ORGANIZATION } from "@/lib/structured-data";
 import { AttributionCapture } from "@/components/attribution-capture";
+import { EntryPointTracker } from "@/components/entry-point-tracker";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -40,7 +41,7 @@ const bebas = Bebas_Neue({
 
 const SITE_TITLE = "Technical Accounting for Web3 and AI Companies | US GAAP, Audit Readiness – TechAccountingPro"
 const SITE_DESCRIPTION =
-  "Audit-ready US GAAP reporting for Web3 and AI companies, led by a former KPMG technical accountant. Token and stock compensation, usage-based revenue, technical memos, and audit support on a monthly plan."
+  "Audit-ready US GAAP reporting for Web3 and AI companies, led by a former Big 4 technical accountant. Token and stock compensation, usage-based revenue, technical memos, and audit support on a monthly plan."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://techaccountingpro.com"),
@@ -135,6 +136,7 @@ export default function RootLayout({
           <SiteFooter />
           <Analytics />
           <AttributionCapture />
+          <EntryPointTracker />
         </ClientAppWrapper>
         </ThemeProvider>
 

@@ -80,7 +80,7 @@ export default function ContactForm() {
         </p>
         <p className="text-sm text-white/60 max-w-xl mx-auto">
           Have a detailed question that needs research?{" "}
-          <Link href="/contact/technical-inquiry" className="text-white underline hover:text-brand">
+          <Link href="/contact/technical-inquiry" data-entry-point="contact_form_inquiry" className="text-white underline hover:text-brand">
             Submit a technical inquiry
           </Link>
         </p>

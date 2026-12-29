@@ -9,13 +9,15 @@ const paths = [
     body: "132 readiness checks across 6 areas, covering the documentation, policies, and controls that drive audit overages and re-audits. Pick the sections that apply and print a PDF of just those. Free, no signup.",
     cta: "Open the audit readiness checklist",
     href: "/checklist",
+    entryPoint: "home_section_checklist",
   },
   {
     situation: "One specific question?",
-    title: "Get a written answer from a former KPMG technical accountant",
+    title: "Get a written answer from a former Big 4 technical accountant",
     body: "Token grants, usage-based revenue, digital asset classification, SAFEs. Describe the facts and what you need answered, and Andrei replies in writing within 2 to 3 business days. No call needed.",
     cta: "Send a technical inquiry",
     href: "/contact/technical-inquiry",
+    entryPoint: "home_section_inquiry",
   },
 ]
 
@@ -39,6 +41,7 @@ export function StartWithoutACall() {
             <AnimateOnScroll key={path.href} animation="fade-in-up" delay={index * 100}>
               <Link
                 href={path.href}
+                data-entry-point={path.entryPoint}
                 className="group flex h-full flex-col gap-5 rounded-lg bg-black p-8 md:p-10 transition-colors hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 <p className="text-base font-medium text-brand">{path.situation}</p>

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react"
 const AUDIT_FIRST = new Set(["financial-reporting", "process-governance", "change-management"])
 
 const checklist = {
+  key: "checklist",
   title: "Preparing for an audit?",
   body: "Work through 132 readiness checks and print the sections that apply to you. Free, no signup.",
   cta: "Open the checklist",
@@ -11,6 +12,7 @@ const checklist = {
 }
 
 const inquiry = {
+  key: "inquiry",
   title: "Have a specific question?",
   body: "Describe the facts and get a written answer within 2 to 3 business days, without booking a call.",
   cta: "Send a technical inquiry",
@@ -30,6 +32,7 @@ export function ServiceNextSteps({ slug }: { slug: string }) {
           <li key={step.href}>
             <Link
               href={step.href}
+              data-entry-point={`service_${slug}_${step.key}`}
               className="group flex h-full flex-col gap-3 rounded-lg bg-white/5 p-6 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               <span className="text-lg font-semibold text-white">{step.title}</span>

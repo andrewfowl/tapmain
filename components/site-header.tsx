@@ -49,12 +49,14 @@ export function SiteHeader() {
           <div className="flex items-center gap-3">
             <Link
               href="/checklist"
+              data-entry-point="header_checklist"
               className="hidden lg:inline-flex px-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
             >
               Audit checklist
             </Link>
             <Link
               href="/contact/technical-inquiry"
+              data-entry-point="header_inquiry"
               className="hidden lg:inline-flex px-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
             >
               Ask a question
