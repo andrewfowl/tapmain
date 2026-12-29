@@ -13,6 +13,7 @@ import { ChevronRight, Check } from "lucide-react"
 import { AnimateOnScroll } from "@/components/animate-on-scroll"
 import { SlackChatAnimation } from "@/components/slack-chat-animation"
 import { ServicesSection } from "@/components/services-section"
+import { StartWithoutACall } from "@/components/start-without-a-call"
 import { WallOfLove } from "@/components/wall-of-love"
 import { BOOKING_URL } from "@/lib/site"
 import { getPublishedResources } from "@/actions/resources-actions"
@@ -145,6 +146,13 @@ export default function HomePage() {
                   </div>
                   <div className="flex flex-col items-start gap-3">
                     <InteractiveAssessmentButton />
+                    <Link
+                      href="/checklist"
+                      className="group inline-flex items-center gap-1.5 text-base font-medium text-white/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm"
+                    >
+                      First audit coming up? Use the free readiness checklist
+                      <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
               </AnimateOnScroll>
@@ -218,6 +226,8 @@ export default function HomePage() {
           <ServicesSection />
         </div>
       </section>
+
+      <StartWithoutACall />
 
       {/* About */}
       <AboutSection />
@@ -485,6 +495,13 @@ export default function HomePage() {
                     <a href="https://cal.com/andrew-belonogov/30min" target="_blank" rel="noopener noreferrer">
                       Scope a project
                     </a>
+                  </Button>
+                  <Button
+                    asChild
+                    variant="ghost"
+                    className="w-full sm:w-auto text-white hover:bg-white/10 hover:text-white rounded-full px-8"
+                  >
+                    <Link href="/contact/technical-inquiry">Or send one question in writing</Link>
                   </Button>
                 </div>
               </CardContent>
