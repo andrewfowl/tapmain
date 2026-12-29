@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { NewsletterForm } from "./newsletter-form"
+import { BLOG_URL } from "@/lib/site"
 
 const Mail = ({ className }: { className?: string }) => (
   <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -38,7 +39,7 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-black text-white pt-20 pb-10 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 pb-16">
           {/* Company Info */}
           <div className="lg:col-span-2">
@@ -46,8 +47,8 @@ export function SiteFooter() {
               <span className="text-2xl font-bold tracking-tight uppercase">TechAccountingPro</span>
             </Link>
             <p className="text-white/60 mb-8 max-w-lg leading-relaxed">
-              Empowering technology startups and crypto accountants with cutting-edge solutions. Big-4 experience at a
-              fraction of the price.
+              Technical accounting and financial reporting for Web3 and AI companies. Delivered by founder Andrei
+              Belonogov, a former KPMG technical accountant, on a monthly plan.
             </p>
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-3">
@@ -72,7 +73,7 @@ export function SiteFooter() {
           <div>
             <h3 className="text-lg font-semibold mb-6">Subscribe to our newsletter</h3>
             <p className="text-white/60 mb-6 text-sm leading-relaxed">
-              Get the latest insights in technology accounting and crypto finance.
+              New posts on accounting for digital assets, AI, and software companies.
             </p>
             <NewsletterForm source="footer" placeholder="Your email" buttonText="Subscribe" />
           </div>
@@ -83,14 +84,23 @@ export function SiteFooter() {
             <div className="text-white/40 text-sm">
               © {new Date().getFullYear()} TechAccountingPro. All rights reserved.
             </div>
-            <div className="flex gap-8 text-sm">
-              <Link href="/privacy" className="text-white/40 hover:text-white transition-colors">
+            <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm">
+              <Link href="/#about" className="text-white/60 hover:text-white transition-colors">
+                About Us
+              </Link>
+              <a href={BLOG_URL} target="_blank" rel="noopener" className="text-white/60 hover:text-white transition-colors">
+                Blog
+              </a>
+              <Link href="/templates" className="text-white/60 hover:text-white transition-colors">
+                Templates
+              </Link>
+              <Link href="/privacy" className="text-white/60 hover:text-white transition-colors">
                 Privacy Policy
               </Link>
-              <Link href="/terms" className="text-white/40 hover:text-white transition-colors">
+              <Link href="/terms" className="text-white/60 hover:text-white transition-colors">
                 Terms of Service
               </Link>
-            </div>
+            </nav>
           </div>
         </div>
       </div>

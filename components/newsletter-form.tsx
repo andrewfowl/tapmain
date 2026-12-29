@@ -62,12 +62,15 @@ export function NewsletterForm({
 
         <input
           type="email"
+          name="email"
+          autoComplete="email"
+          aria-label="Email address"
           placeholder={placeholder}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
           disabled={isSubmitting}
-          className="flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent text-white placeholder-white/30 transition-all text-sm"
+          className="min-w-0 flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent text-white placeholder-white/30 transition-all text-sm"
         />
         <Button
           type="submit"

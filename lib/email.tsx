@@ -1,4 +1,5 @@
 import { Resend } from "resend"
+import { escapeHtml } from "@/lib/sanitize-html"
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
@@ -20,12 +21,22 @@ interface TechnicalInquiryData {
   contradictiveEvidence?: string
 }
 
-export async function sendTechnicalInquiryEmails(data: TechnicalInquiryData) {
+function escapeInquiry(data: TechnicalInquiryData): TechnicalInquiryData {
+  const escaped = { ...data }
+  for (const key of Object.keys(escaped) as (keyof TechnicalInquiryData)[]) {
+    const value = escaped[key]
+    if (typeof value === "string") escaped[key] = escapeHtml(value)
+  }
+  return escaped
+}
+
+export async function sendTechnicalInquiryEmails(rawData: TechnicalInquiryData) {
+  const data = escapeInquiry(rawData)
   try {
     // Send confirmation email to the sender
     await resend.emails.send({
       from: "TechAccountingPro <noreply@techaccountingpro.com>",
-      to: [data.email],
+      to: [rawData.email],
       subject: "Technical Inquiry Received - TechAccountingPro",
       html: generateConfirmationEmail(data),
     })
@@ -34,7 +45,7 @@ export async function sendTechnicalInquiryEmails(data: TechnicalInquiryData) {
     await resend.emails.send({
       from: "TechAccountingPro <noreply@techaccountingpro.com>",
       to: ["info@techaccountingpro.com"],
-      subject: `New Technical Inquiry from ${data.firstName} ${data.lastName}`,
+      subject: `New Technical Inquiry from ${rawData.firstName} ${rawData.lastName}`.replace(/[\r\n]+/g, " ").slice(0, 200),
       html: generateNotificationEmail(data),
     })
 

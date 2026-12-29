@@ -4,6 +4,8 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
+import { BLOG_URL, BOOKING_URL } from "@/lib/site"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 export function SiteHeader() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -16,7 +18,7 @@ export function SiteHeader() {
       setIsScrolled(window.scrollY > 10)
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -26,28 +28,49 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-black/90 backdrop-blur-md border-b border-white/10" : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
+        isScrolled ? "bg-black/95 border-white/10" : "bg-transparent border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <span className="text-xl font-bold text-white tracking-tight uppercase">TechAccountingPro</span>
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
+        <div className="flex h-20 items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-3" aria-label="TechAccountingPro home">
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 items-center justify-center bg-brand font-display text-xl leading-none text-brand-charcoal"
+            >
+              TAP
+            </span>
+            <span className="hidden sm:inline font-display text-2xl leading-none tracking-wide text-white">
+              TechAccountingPro
+            </span>
           </Link>
 
-          <div className="flex items-center gap-4">
-            <Link href="https://cal.com/andrew-belonogov/30min">
-              <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 bg-transparent">
-                Get Started
-              </Button>
-            </Link>
+          <div className="flex items-center gap-3">
+            <a
+              href={BLOG_URL}
+              target="_blank"
+              rel="noopener"
+              className="hidden md:inline-flex px-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
+            >
+              Blog
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <ThemeToggle />
             <Button
               asChild
-              className="bg-white text-black hover:bg-white/90 rounded-full px-6 py-2 font-medium transition-all duration-300 hover:scale-105"
+              variant="outline"
+              className="hidden sm:inline-flex border-white/20 text-white hover:bg-white/10 bg-transparent rounded-full px-5"
             >
-              <Link href="#pricing">See plans</Link>
+              <Link href="/#pricing">See plans</Link>
+            </Button>
+            <Button
+              asChild
+              className="bg-brand text-brand-charcoal hover:bg-brand/90 rounded-full px-5 font-semibold transition-colors"
+            >
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                Book a consultation
+              </a>
             </Button>
           </div>
         </div>

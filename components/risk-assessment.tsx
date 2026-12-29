@@ -1,11 +1,12 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { Check, AlertTriangle, AlertCircle, HelpCircle, Calendar, Mail, Loader2, ChevronDown } from "lucide-react"
 import Link from "next/link"
 import { captureAssessmentLead } from "@/actions/lead-capture-actions"
+import { trackLead } from "@/lib/analytics"
 
 type Answer = "yes" | "no" | "not-applicable" | "do-not-know" | null
 
@@ -240,14 +241,18 @@ export function RiskAssessment({ onClose }: RiskAssessmentProps) {
   const progress = ((currentQuestionIndex + 1) / questions.length) * 100
   const isComplete = currentQuestionIndex >= questions.length - 1 && answers[currentQuestion?.id]
 
+  const advancingRef = useRef(false)
+
   const handleAnswer = (answer: Answer) => {
-    if (!currentQuestion) return
+    if (!currentQuestion || advancingRef.current) return
 
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: answer }))
 
     if (currentQuestionIndex < questions.length - 1) {
+      advancingRef.current = true
       setTimeout(() => {
         setCurrentQuestionIndex((prev) => prev + 1)
+        advancingRef.current = false
       }, 300)
     }
   }
@@ -266,8 +271,10 @@ export function RiskAssessment({ onClose }: RiskAssessmentProps) {
       source: "Interactive Audit Readiness Assessment",
     })
 
-    if (!result.success) {
-      console.error("[v0] Failed to capture lead:", result.error)
+    if (result.success) {
+      trackLead("audit_readiness_assessment")
+    } else {
+      console.error("Failed to capture assessment lead:", result.error)
     }
 
     setIsSubmittingEmail(false)
@@ -464,7 +471,7 @@ export function RiskAssessment({ onClose }: RiskAssessmentProps) {
               className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-medium rounded-lg hover:bg-white/90 transition-colors"
             >
               <Calendar className="w-5 h-5" />
-              Book a Meeting to Discuss Results
+              Book a meeting to discuss results
             </Link>
           </div>
 

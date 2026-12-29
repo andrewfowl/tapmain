@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import type { ColumnDef } from "@tanstack/react-table"
-import { DataTable, selectionColumn, statusFilterFn } from "@/components/ui/data-table"
+import { DataTable, getSelectionColumn, statusFilterFn } from "@/components/ui/data-table"
 import { Button } from "@/components/ui/button"
 import { deleteProject } from "@/actions/dashboard-actions"
 import { ArrowRight, Plus } from "lucide-react"
@@ -32,7 +32,7 @@ const getStatusBadge = (status: string) => {
 }
 
 const columns: ColumnDef<Project>[] = [
-  selectionColumn,
+  getSelectionColumn<Project>(),
   {
     accessorKey: "name",
     header: "Project Name",

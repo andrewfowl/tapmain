@@ -1,14 +1,17 @@
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { FOUNDER, JsonLd, SITE_URL } from "@/lib/structured-data"
 import Link from "next/link"
 import { ArrowLeft, Calendar, Clock, Share2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { getInsightBySlug, getAllInsightSlugs } from "@/actions/insights-actions"
+import { sanitizeArticleHtml } from "@/lib/sanitize-html"
 
 interface InsightPageProps {
-  params: {
+  params: Promise<{
     slug: string
-  }
+  }>
 }
 
 export async function generateStaticParams() {
@@ -18,8 +21,29 @@ export async function generateStaticParams() {
   }))
 }
 
+export async function generateMetadata({ params }: InsightPageProps): Promise<Metadata> {
+  const { slug } = await params
+  const insight = await getInsightBySlug(slug)
+  if (!insight) return {}
+  return {
+    title: insight.title,
+    description: insight.hook,
+    alternates: { canonical: `/insights/${slug}` },
+    authors: [{ name: FOUNDER.name, url: FOUNDER.url }],
+    openGraph: {
+      type: "article",
+      title: insight.title,
+      description: insight.hook,
+      publishedTime: insight.created_at,
+      modifiedTime: insight.updated_at,
+      ...(insight.image_url && { images: [insight.image_url] }),
+    },
+  }
+}
+
 export default async function InsightPage({ params }: InsightPageProps) {
-  const insight = await getInsightBySlug(params.slug)
+  const { slug } = await params
+  const insight = await getInsightBySlug(slug)
 
   if (!insight) {
     notFound()
@@ -27,6 +51,20 @@ export default async function InsightPage({ params }: InsightPageProps) {
 
   return (
     <main className="flex min-h-screen flex-col">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: insight.title,
+          description: insight.hook,
+          datePublished: insight.created_at,
+          dateModified: insight.updated_at,
+          author: FOUNDER,
+          publisher: { "@id": `${SITE_URL}/#organization` },
+          mainEntityOfPage: `${SITE_URL}/insights/${insight.slug}`,
+          ...(insight.image_url && { image: insight.image_url }),
+        }}
+      />
       {/* Back Navigation */}
       <section className="bg-white border-b border-corporate-100 pt-20">
         <div className="corporate-container py-4">
@@ -52,6 +90,21 @@ export default async function InsightPage({ params }: InsightPageProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-6 text-sm text-corporate-500 mb-8">
+              <span>
+                By{" "}
+                <Link href="/#about" className="font-medium text-corporate-800 hover:underline">
+                  {FOUNDER.name}
+                </Link>
+                , {FOUNDER.honorificSuffix}
+              </span>
+              <span>
+                Last reviewed{" "}
+                {new Date(insight.updated_at).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </span>
               <div className="flex items-center">
                 <Calendar className="h-4 w-4 mr-2" />
                 <span>
@@ -90,7 +143,7 @@ export default async function InsightPage({ params }: InsightPageProps) {
         <div className="corporate-container">
           <div className="max-w-4xl mx-auto">
             <div className="prose prose-lg prose-corporate max-w-none">
-              <div dangerouslySetInnerHTML={{ __html: insight.content }} />
+              <div dangerouslySetInnerHTML={{ __html: sanitizeArticleHtml(insight.content) }} />
             </div>
           </div>
         </div>

@@ -14,7 +14,10 @@ interface MenuItem {
   badge?: number
 }
 
-interface MenuBarProps extends React.HTMLAttributes<HTMLDivElement> {
+// framer-motion redefines these handlers with incompatible signatures on motion elements.
+type MotionConflictingHandlers = "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart"
+
+interface MenuBarProps extends Omit<React.HTMLAttributes<HTMLElement>, MotionConflictingHandlers> {
   items: MenuItem[]
   activeItem?: string
   onItemClick?: (label: string, href: string) => void
@@ -62,7 +65,7 @@ function MenuItemSkeleton() {
   )
 }
 
-export const MenuBar = React.forwardRef<HTMLDivElement, MenuBarProps>(
+export const MenuBar = React.forwardRef<HTMLElement, MenuBarProps>(
   ({ className, items, activeItem, onItemClick, loading = false, ...props }, ref) => {
     if (loading) {
       return (

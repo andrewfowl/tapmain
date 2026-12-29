@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import type { ColumnDef } from "@tanstack/react-table"
-import { DataTable, selectionColumn } from "@/components/ui/data-table"
+import { DataTable, getSelectionColumn } from "@/components/ui/data-table"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -135,7 +135,7 @@ function CustomerActions({ customer }: { customer: Customer }) {
 }
 
 const columns: ColumnDef<Customer>[] = [
-  selectionColumn,
+  getSelectionColumn<Customer>(),
   {
     accessorKey: "full_name",
     header: "Name",

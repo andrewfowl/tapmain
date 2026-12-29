@@ -14,9 +14,12 @@ import { AnimateOnScroll } from "@/components/animate-on-scroll"
 import { SlackChatAnimation } from "@/components/slack-chat-animation"
 import { ServicesSection } from "@/components/services-section"
 import { WallOfLove } from "@/components/wall-of-love"
-import { MeshGradientMascot } from "@/components/mesh-gradient-mascot"
-import { RotatingServices } from "@/components/rotating-services"
+import { BOOKING_URL } from "@/lib/site"
 import { getPublishedResources } from "@/actions/resources-actions"
+import { AboutSection } from "@/components/about-section"
+import { JsonLd } from "@/lib/structured-data"
+import { LogoMarquee } from "@/components/logo-marquee"
+import { faqs, whyChooseUs, howItWorks } from "@/lib/home-content"
 
 async function FeaturedSolutionsContent() {
   const allSolutions = await getPublishedSolutions()
@@ -29,11 +32,11 @@ async function NewsSection() {
 
   return (
     <section className="py-32 bg-black" id="news">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <AnimateOnScroll animation="fade-in-up">
           <div className="text-center mb-20">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">News and Insights</h2>
-            <p className="text-white/60 max-w-2xl mx-auto">
+            <p className="text-white/80 leading-relaxed max-w-2xl mx-auto">
               Company news and expert analysis on digital assets accounting, regulatory updates, and emerging best
               practices.
             </p>
@@ -76,12 +79,12 @@ async function ResourcesSection() {
 
   return (
     <section className="py-32 bg-card">
-      <div className="max-w-5xl mx-auto px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <AnimateOnScroll animation="fade-in-up">
           <div className="text-center mb-20">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Free Resources</h2>
-            <p className="text-white/60 max-w-2xl mx-auto">
-              Battle-tested templates and policies used by leading crypto companies. Download and use immediately.
+            <p className="text-white/80 leading-relaxed max-w-2xl mx-auto">
+              Templates and policies we use with clients. Free to download and adapt.
             </p>
           </div>
         </AnimateOnScroll>
@@ -93,270 +96,103 @@ async function ResourcesSection() {
 }
 
 export default function HomePage() {
-  const stats = [
-    { value: "100+", label: "Thought leadership publications" },
+  const stats: { value: string; label: string; href?: string }[] = [
+    { value: "100+", label: "Thought leadership publications", href: "https://blog.techaccountingpro.com" },
     { value: "15", label: "Years of experience" },
-    { value: "35+", label: "Happy customers" },
-    { value: "5.0", label: "Average customer rating" },
+    { value: "35+", label: "Clients served" },
+    { value: "5.0", label: "On Upwork, 17 reviews", href: "https://www.upwork.com/freelancers/~010fa895c4d77479f8?mp_source=share" },
   ]
-
-  const faqs = [
-    {
-      question: "We already have an accounting team.",
-      answer:
-        "Great! We complement your team with specialized digital assets expertise. Your accountants handle day-to-day operations while we tackle the complex technical accounting challenges that require deep blockchain knowledge. Most of our clients see us as an extension of their existing team.",
-    },
-    {
-      question: "This seems expensive for our stage.",
-      answer:
-        "Consider the alternative: one audit finding or investor concern about your financial reporting can cost 10x our annual fees. We've helped clients avoid six-figure restatements and maintain investor confidence. Our tiered plans ensure you only pay for what you need.",
-    },
-    {
-      question: "We're not ready for this level of complexity.",
-      answer:
-        "That's precisely when you need us most. Building the right foundation now prevents painful (and expensive) corrections later. We've seen companies spend 3x more fixing problems than they would have spent preventing them.",
-    },
-    {
-      question: "We can figure this out internally.",
-      answer:
-        "Digital assets accounting evolves weekly—new tokens, new regulations, new FASB guidance. Our team lives and breathes this space daily. We bring insights from working with dozens of similar companies that internal teams simply can't replicate.",
-    },
-    {
-      question: "We need to think about it.",
-      answer:
-        "Of course. While you're evaluating, download our free guides to see our approach firsthand. Many clients tell us those resources alone saved them significant time and helped them make a more informed decision.",
-    },
-    {
-      question: "We're too small for this service.",
-      answer:
-        "We work with companies from seed stage to Series C and beyond. In fact, starting early often saves the most money—you build correctly from day one rather than retrofitting later. Our Basic Plan is designed specifically for earlier-stage teams.",
-    },
-  ]
-
-  const whyChooseUs = [
-    {
-      title: "Audit-Ready from Day One",
-      description:
-        "Sleep soundly knowing your books will withstand any audit. We build documentation and processes that satisfy even the most rigorous Big 4 scrutiny.",
-    },
-    {
-      title: "Predictable Monthly Investment",
-      description:
-        "No surprise invoices. Our flat-rate plans let you budget with confidence and scale services as your needs evolve.",
-    },
-    {
-      title: "Flex with Your Business",
-      description:
-        "Launching a new token? Preparing for a raise? Our engagement adapts to your priorities—ramp up or down as needed.",
-    },
-    {
-      title: "Direct Partner Access",
-      description:
-        "Skip the junior staff. Every client gets direct access to our senior leadership for strategic decisions and complex questions.",
-    },
-  ]
-
-  const howItWorks = [
-    {
-      step: "01",
-      title: "Choose your plan",
-      description:
-        "Select the tier that matches your current needs. Upgrade or downgrade anytime as your business evolves.",
-    },
-    {
-      step: "02",
-      title: "Submit your request",
-      description: "Tell us what you need and when. Our team triages within 24 hours and assigns the right expertise.",
-    },
-    {
-      step: "03",
-      title: "Receive your deliverable",
-      description:
-        "We work transparently, keeping you updated until you have exactly what you need—on time, every time.",
-    },
-  ]
-
   return (
-    <main className="bg-black min-h-screen">
+    <main className="brand-headings bg-black min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center pt-24">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8 py-32">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            {/* Left Column - Hero Content */}
-            <div className="space-y-10">
+      <section className="relative flex items-center justify-center overflow-hidden pt-24 lg:min-h-screen">
+        <div className="relative max-w-6xl mx-auto px-6 lg:px-8 py-12 md:py-24 lg:py-32">
+          <div className="flex flex-col">
+            {/* Hero Content */}
+            <div className="max-w-4xl space-y-10">
               <AnimateOnScroll animation="fade-in-up">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                  Technical accounting for digital assets companies
+                <h1 className="font-display text-6xl md:text-7xl lg:text-8xl text-white leading-[0.92] tracking-wide text-balance">
+                  Technical accounting for Web3 and AI companies
                 </h1>
               </AnimateOnScroll>
 
               <AnimateOnScroll animation="fade-in-up" delay={100}>
-                <p className="text-lg text-white/60 max-w-lg">
-                  Big 4 expertise without the price tag. We help crypto and blockchain companies navigate complex
-                  accounting challenges from token compensation to audit readiness.
+                <p className="text-lg leading-relaxed text-white/85 max-w-lg text-pretty">
+                  Former KPMG technical accountant Andrei Belonogov (PhD, CPA, FCCA) writes the memos, schedules, and
+                  disclosures for token grants, usage-based revenue, and first audits, and walks your auditor through
+                  them.
                 </p>
               </AnimateOnScroll>
 
               <AnimateOnScroll animation="fade-in-up" delay={200}>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <Button
-                    asChild
-                    className="bg-white text-black hover:bg-white/90 rounded-full px-8 py-6 text-base font-medium transition-all hover:scale-105"
-                  >
-                    <Link href="#pricing">See plans</Link>
-                  </Button>
-                  <InteractiveAssessmentButton />
+                <div className="flex flex-col gap-4">
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Button
+                      asChild
+                      className="bg-brand text-brand-charcoal hover:bg-brand/90 rounded-full px-8 py-6 text-base font-semibold transition-colors"
+                    >
+                      <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                        Book a consultation
+                      </a>
+                    </Button>
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="border-white/20 text-white hover:bg-white/10 bg-transparent rounded-full px-8 py-6 text-base font-medium"
+                    >
+                      <Link href="#pricing">See plans</Link>
+                    </Button>
+                  </div>
+                  <div className="flex flex-col items-start gap-3">
+                    <InteractiveAssessmentButton />
+                  </div>
                 </div>
               </AnimateOnScroll>
 
               {/* Trusted By */}
               <AnimateOnScroll animation="fade-in" delay={400}>
                 <div className="pt-10">
-                  <p className="text-white/40 text-sm mb-6">Trusted by leading Web3 companies</p>
-                  <div className="flex flex-wrap items-center gap-10">
-                    <img
-                      src="/images/logos/overclock-logo.svg"
-                      alt="Overclock"
-                      className="h-6 opacity-50 hover:opacity-100 transition-opacity inverse"
-                    />
-                    <img
-                      src="/images/logos/figment-logo.svg"
-                      alt="Figment"
-                      className="h-6 opacity-50 hover:opacity-100 transition-opacity"
-                    />
-                    <img
-                      src="/images/logos/akash-logo.svg"
-                      alt="Akash"
-                      className="h-6 opacity-50 hover:opacity-100 transition-opacity"
-                    />
-                    <img
-                      src="/images/logos/aragon-logo.svg"
-                      alt="Aragon"
-                      className="h-6 opacity-50 hover:opacity-100 transition-opacity"
-                    />
-                  </div>
+                  <p className="text-white/75 text-sm font-semibold uppercase tracking-widest mb-6">Trusted by teams at</p>
+                  <LogoMarquee />
                 </div>
               </AnimateOnScroll>
             </div>
-
-            {/* Right Column - Bento Grid Preview */}
-            <AnimateOnScroll animation="slide-in-right" delay={300}>
-              <div className="relative">
-                <RotatingServices />
-              </div>
-            </AnimateOnScroll>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section className="py-32 bg-black">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
-          <AnimateOnScroll animation="fade-in-up">
-            <div className="text-center mb-20">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Why teams choose us</h2>
-              <p className="text-white/60 max-w-2xl mx-auto">
-                We bring specialized expertise that general accountants simply don't have.
-              </p>
-            </div>
-          </AnimateOnScroll>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            {/* Card 1 - Large left */}
-            <AnimateOnScroll animation="fade-in-up" delay={0} className="md:col-span-7">
-              <Card className="bg-card border border-white/10 hover:border-white/20 transition-all duration-300 h-full">
-                <CardContent className="p-10 md:p-12">
-                  <div className="text-5xl font-bold text-white/10 mb-6">01</div>
-                  <h3 className="text-2xl font-semibold text-white mb-4">{whyChooseUs[0].title}</h3>
-                  <p className="text-white/60 leading-relaxed text-lg">{whyChooseUs[0].description}</p>
-                </CardContent>
-              </Card>
-            </AnimateOnScroll>
-
-            {/* Card 2 - Small right */}
-            <AnimateOnScroll animation="fade-in-up" delay={100} className="md:col-span-5">
-              <Card className="bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-300 h-full">
-                <CardContent className="p-10">
-                  <div className="text-4xl font-bold text-white/10 mb-6">02</div>
-                  <h3 className="text-xl font-semibold text-white mb-3">{whyChooseUs[1].title}</h3>
-                  <p className="text-white/60 leading-relaxed">{whyChooseUs[1].description}</p>
-                </CardContent>
-              </Card>
-            </AnimateOnScroll>
-
-            {/* Card 3 - Small left */}
-            <AnimateOnScroll animation="fade-in-up" delay={200} className="md:col-span-5">
-              <Card className="bg-white/5 border border-white/10 hover:border-white/20 transition-all duration-300 h-full">
-                <CardContent className="p-10">
-                  <div className="text-4xl font-bold text-white/10 mb-6">03</div>
-                  <h3 className="text-xl font-semibold text-white mb-3">{whyChooseUs[2].title}</h3>
-                  <p className="text-white/60 leading-relaxed">{whyChooseUs[2].description}</p>
-                </CardContent>
-              </Card>
-            </AnimateOnScroll>
-
-            {/* Card 4 - Large right */}
-            <AnimateOnScroll animation="fade-in-up" delay={300} className="md:col-span-7">
-              <Card className="bg-card border border-white/10 hover:border-white/20 transition-all duration-300 h-full">
-                <CardContent className="p-10 md:p-12">
-                  <div className="text-5xl font-bold text-white/10 mb-6">04</div>
-                  <h3 className="text-2xl font-semibold text-white mb-4">{whyChooseUs[3].title}</h3>
-                  <p className="text-white/60 leading-relaxed text-lg">{whyChooseUs[3].description}</p>
-                </CardContent>
-              </Card>
-            </AnimateOnScroll>
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section className="py-32 bg-card">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
-          <AnimateOnScroll animation="fade-in-up">
-            <div className="max-w-2xl mb-20">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">How it works</h2>
-              <p className="text-xl text-white/60">From signup to deliverable in three simple steps.</p>
-              <p className="text-white/40 mt-2">No complex onboarding. No lengthy contracts. Just results.</p>
-            </div>
-          </AnimateOnScroll>
-
-          <div className="space-y-10">
-            {howItWorks.map((item, index) => (
-              <AnimateOnScroll key={index} animation="slide-in-left" delay={index * 150}>
-                <div className="flex items-start gap-10 group">
-                  <div className="flex items-center justify-center w-14 h-14 rounded-full border border-white/20 text-white/60 font-mono text-sm group-hover:border-white/40 group-hover:text-white transition-all">
-                    {item.step}
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-white mb-3">{item.title}</h3>
-                    <p className="text-white/60">{item.description}</p>
-                  </div>
-                </div>
-              </AnimateOnScroll>
-            ))}
           </div>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="py-32 bg-black border-y border-white/10">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+      <section className="py-20 md:py-32 bg-black border-y border-white/10">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <AnimateOnScroll animation="fade-in-up">
-            <div className="text-center mb-16">
+            <div className="text-center mb-12 md:mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Our track record</h2>
-              <p className="text-white/60 max-w-2xl mx-auto">
-                Numbers that demonstrate our commitment to client success.
-              </p>
+              <p className="text-white/80 leading-relaxed max-w-2xl mx-auto">Since founding the practice in March 2022.</p>
             </div>
           </AnimateOnScroll>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10">
             {stats.map((stat, index) => (
               <AnimateOnScroll key={index} animation="scale-in" delay={index * 100}>
-                <div className="text-center">
-                  <div className="text-3xl md:text-4xl font-bold text-white mb-3">{stat.value}</div>
-                  <div className="text-white/40 text-sm">{stat.label}</div>
-                </div>
+                {stat.href ? (
+                  <a
+                    href={stat.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block text-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                  >
+                    <div className="text-3xl md:text-4xl font-bold text-white mb-2">{stat.value}</div>
+                    <div className="text-white/70 text-sm text-balance underline decoration-white/30 underline-offset-4 group-hover:text-white group-hover:decoration-white">
+                      {stat.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </div>
+                  </a>
+                ) : (
+                  <div className="text-center">
+                    <div className="text-3xl md:text-4xl font-bold text-white mb-2">{stat.value}</div>
+                    <div className="text-white/70 text-sm text-balance">{stat.label}</div>
+                  </div>
+                )}
               </AnimateOnScroll>
             ))}
           </div>
@@ -365,17 +201,85 @@ export default function HomePage() {
 
       {/* Services Section */}
       <section className="py-32 bg-black" id="services">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <AnimateOnScroll animation="fade-in-up">
-            <div className="text-center mb-20">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">How do we help businesses?</h2>
-              <p className="text-white/60 max-w-2xl mx-auto">
-                From financial reporting to technical crypto accounting, we provide comprehensive support across the
-                entire finance function.
+            <div className="max-w-3xl mb-20">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 text-balance">
+                What does a technical accountant do for a digital company?
+              </h2>
+              <p className="text-lg leading-relaxed text-white/85 max-w-2xl text-pretty">
+                We apply US GAAP to the transactions the standard playbook doesn&apos;t cover: token grants, SAFTs, and
+                digital assets for Web3 teams; usage-based revenue, capitalized development, and SAFEs for AI and software
+                companies. We write the memos, prepare audit-ready financial statements, and stay with your auditors until
+                the numbers are signed off.
               </p>
             </div>
           </AnimateOnScroll>
           <ServicesSection />
+        </div>
+      </section>
+
+      {/* About */}
+      <AboutSection />
+
+      {/* Resources Section */}
+      <Suspense fallback={<div className="py-32 bg-card" />}>
+        <ResourcesSection />
+      </Suspense>
+
+      {/* Why Choose Us */}
+      <section className="py-32 bg-black">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
+          <AnimateOnScroll animation="fade-in-up">
+            <div className="text-center mb-20">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Why teams choose us</h2>
+              <p className="text-white/80 leading-relaxed max-w-2xl mx-auto">
+                A general accountant keeps your books. We handle the transactions that need research, a written
+                position, and an auditor&apos;s sign-off.
+              </p>
+            </div>
+          </AnimateOnScroll>
+
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-14">
+            {whyChooseUs.map((reason, index) => (
+              <AnimateOnScroll key={reason.title} as="li" animation="fade-in-up" delay={index * 80}>
+                <h3 className="text-2xl font-semibold text-white mb-3 text-balance">{reason.title}</h3>
+                <p className="text-lg leading-relaxed text-white/80 text-pretty">{reason.description}</p>
+              </AnimateOnScroll>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-32 bg-card">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
+          <AnimateOnScroll animation="fade-in-up">
+            <div className="max-w-2xl mb-20">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">How it works</h2>
+              <p className="text-xl text-white/80">Three steps from signup to your first deliverable.</p>
+              <p className="text-white/60 mt-2">Plans run month to month.</p>
+            </div>
+          </AnimateOnScroll>
+
+          <ol className="flex flex-col gap-10">
+            {howItWorks.map((item, index) => (
+              <AnimateOnScroll key={item.title} as="li" animation="slide-in-left" delay={index * 150}>
+                <div className="flex items-start gap-8">
+                  <span
+                    aria-hidden="true"
+                    className="flex items-center justify-center w-12 h-12 flex-shrink-0 rounded-full bg-brand text-brand-charcoal text-lg font-semibold"
+                  >
+                    {item.step}
+                  </span>
+                  <div>
+                    <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
+                    <p className="leading-relaxed text-white/80">{item.description}</p>
+                  </div>
+                </div>
+              </AnimateOnScroll>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -384,17 +288,17 @@ export default function HomePage() {
 
       {/* Pricing */}
       <section className="py-32 bg-card" id="pricing">
-        <div className="max-w-6xl mx-auto px-4 lg:px-6">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <AnimateOnScroll animation="fade-in-up">
             <div className="text-center mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Subscription Plans</h2>
-              <p className="text-white/60 max-w-2xl mx-auto">
-                No hidden fees. No long-term contracts. Cancel or change plans anytime.
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Subscription plans</h2>
+              <p className="text-white/80 leading-relaxed max-w-2xl mx-auto">
+                A fixed monthly price and a set number of hours. Change or cancel your plan at the start of any month.
               </p>
             </div>
           </AnimateOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mx-auto grid max-w-xl grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-3 lg:gap-6">
             {/* Basic Plan */}
             <AnimateOnScroll animation="fade-in-up" delay={0}>
               <Card className="bg-black border border-white/10 hover:border-white/20 transition-all duration-300 h-full">
@@ -414,11 +318,11 @@ export default function HomePage() {
                     {[
                       "Technical accounting advisory",
                       "Monthly strategy call",
-                      "Email support (48hr response)",
+                      "Same-day response on Slack and email",
                       "Full template library access",
                     ].map((feature, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-white/60 mt-0.5" />
+                        <Check className="w-5 h-5 shrink-0 text-white/60 mt-0.5" aria-hidden="true" />
                         <span className="text-white/70">{feature}</span>
                       </li>
                     ))}
@@ -426,7 +330,7 @@ export default function HomePage() {
 
                   <Button asChild className="w-full bg-white text-black hover:bg-white/90 rounded-full">
                     <a href="https://buy.stripe.com/cN2eWK4Fqbo24vudQT" target="_blank" rel="noopener noreferrer">
-                      Get Started
+                      Choose Starter
                     </a>
                   </Button>
                 </CardContent>
@@ -437,7 +341,7 @@ export default function HomePage() {
             <AnimateOnScroll animation="fade-in-up" delay={100}>
               <Card className="bg-white border-0 relative h-full">
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="bg-black text-white text-xs px-4 py-1 rounded-full">Most Popular</span>
+                  <span className="bg-black text-white text-xs px-4 py-1 rounded-full">Most popular</span>
                 </div>
                 <CardContent className="p-8 flex flex-col h-full">
                   <div className="mb-10">
@@ -454,13 +358,13 @@ export default function HomePage() {
                   <ul className="space-y-4 mb-10 flex-grow">
                     {[
                       "Everything in Starter",
-                      "Priority support (24hr response)",
                       "Weekly strategy calls",
+                      "Monthly reporting package within 48 hours",
                       "Custom template development",
                       "Audit preparation support",
                     ].map((feature, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-black/60 mt-0.5" />
+                        <Check className="w-5 h-5 shrink-0 text-black/60 mt-0.5" aria-hidden="true" />
                         <span className="text-black/70">{feature}</span>
                       </li>
                     ))}
@@ -468,7 +372,7 @@ export default function HomePage() {
 
                   <Button asChild className="w-full bg-black text-white hover:bg-black/90 rounded-full">
                     <a href="https://buy.stripe.com/5kA7ui8VG1NsaTS7sw" target="_blank" rel="noopener noreferrer">
-                      Get Started
+                      Choose Growth
                     </a>
                   </Button>
                 </CardContent>
@@ -488,18 +392,21 @@ export default function HomePage() {
                   <div className="bg-white/5 rounded-lg p-5 mb-10">
                     <div className="text-lg font-medium text-white">Up to 120 hours/month</div>
                     <div className="text-sm text-white/40">Series B+ and public companies</div>
+                    <div className="text-sm text-white/60 mt-2">
+                      Limited to a few Scale clients at a time, so each gets Andrei&apos;s full attention.
+                    </div>
                   </div>
 
                   <ul className="space-y-4 mb-10 flex-grow">
                     {[
                       "Everything in Growth",
-                      "Dedicated account manager",
-                      "Same-day priority support",
+                      "Direct line to Andrei",
+                      "Priority scheduling for deadline work",
                       "On-site workshops available",
                       "Board & investor presentations",
                     ].map((feature, i) => (
                       <li key={i} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-white/60 mt-0.5" />
+                        <Check className="w-5 h-5 shrink-0 text-white/60 mt-0.5" aria-hidden="true" />
                         <span className="text-white/70">{feature}</span>
                       </li>
                     ))}
@@ -507,7 +414,7 @@ export default function HomePage() {
 
                   <Button asChild className="w-full bg-white text-black hover:bg-white/90 rounded-full">
                     <a href="https://buy.stripe.com/fZe6qe7RC8bQgec28a" target="_blank" rel="noopener noreferrer">
-                      Get Started
+                      Choose Scale
                     </a>
                   </Button>
                 </CardContent>
@@ -518,11 +425,11 @@ export default function HomePage() {
           <AnimateOnScroll animation="fade-in-up" delay={300}>
             <div className="text-center mt-12 pt-12 border-t border-white/10">
               <p className="text-white/70 max-w-2xl mx-auto">
-                We also accept cryptocurrency payments. Please{" "}
-                <a href="#contact" className="text-white hover:underline font-medium">
-                  reach out via our contact form below
+                You can also pay in cryptocurrency.{" "}
+                <a href="#Contact" className="text-white hover:underline font-medium">
+                  Ask through the contact form
                 </a>{" "}
-                for further details.
+                and we&apos;ll send the details.
               </p>
             </div>
           </AnimateOnScroll>
@@ -536,17 +443,17 @@ export default function HomePage() {
             <Card className="bg-white/5 border border-white/10 overflow-hidden">
               <CardContent className="p-8 md:p-12">
                 <div className="text-center mb-8">
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                    Not Ready for a Long-Term Commitment?
-                  </h3>
-                  <p className="text-white/60 max-w-2xl mx-auto mb-6">
-                    We also offer one-time test engagements to help you get started:
+                  <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Start with a single project</h2>
+                  <p className="text-white/80 max-w-2xl mx-auto mb-6">
+                    Fixed-scope engagements for teams that want to see the work before subscribing.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap justify-center gap-2 mb-10">
                   {[
                     "Customer contract review",
+                    "Usage-based revenue memo (ASC 606)",
+                    "Software capitalization memo",
                     "Lease schedule calculation",
                     "Cash flows statement preparation",
                     "Token compensation expense accrual",
@@ -554,7 +461,7 @@ export default function HomePage() {
                     "Financial model review",
                     "Financial statements preparation",
                     "Cap table update",
-                    "Workiva Implementation",
+                    "Workiva implementation",
                     "Technical accounting peer review",
                   ].map((service, i) => (
                     <span
@@ -565,7 +472,7 @@ export default function HomePage() {
                     </span>
                   ))}
                   <span className="px-3 py-1.5 bg-white/10 border border-white/20 rounded-full text-sm text-white/80 font-medium">
-                    and more...
+                    Other projects on request
                   </span>
                 </div>
 
@@ -576,7 +483,7 @@ export default function HomePage() {
                     className="w-full sm:w-auto border-white/20 text-white hover:bg-white/10 rounded-full px-8 bg-transparent"
                   >
                     <a href="https://cal.com/andrew-belonogov/30min" target="_blank" rel="noopener noreferrer">
-                      Schedule a Call
+                      Scope a project
                     </a>
                   </Button>
                 </div>
@@ -586,25 +493,28 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Resources Section */}
-      <Suspense fallback={<div className="py-32 bg-card" />}>
-        <ResourcesSection />
-      </Suspense>
-
       {/* Wall of Love Section */}
       <WallOfLove />
 
       {/* FAQ */}
       <section className="py-32 bg-card" id="FAQ">
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          }}
+        />
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <AnimateOnScroll animation="fade-in-up">
             <div className="text-center mb-20">
-              <div className="mb-10">
-                <MeshGradientMascot variant="silver" />
-              </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Common Objections Library</h2>
-              <p className="text-white/60 max-w-2xl mx-auto">
-                We've heard it all. Here's what we tell prospective clients who are on the fence.
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Questions teams ask before signing</h2>
+              <p className="text-white/80 leading-relaxed max-w-2xl mx-auto">
+                The concerns that come up most on intro calls, and how we answer them.
               </p>
             </div>
           </AnimateOnScroll>
@@ -613,10 +523,10 @@ export default function HomePage() {
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, index) => (
                 <AccordionItem key={index} value={`item-${index}`} className="border-white/10">
-                  <AccordionTrigger className="text-left font-medium text-white hover:text-white/80 py-8">
+                  <AccordionTrigger className="text-left text-lg md:text-xl font-semibold text-white hover:text-white/80 hover:no-underline py-7">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-white/60 pb-8">{faq.answer}</AccordionContent>
+                  <AccordionContent className="text-base leading-relaxed text-white/80 pb-7">{faq.answer}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
@@ -626,7 +536,7 @@ export default function HomePage() {
 
       {/* Contact Section */}
       <section className="py-32 bg-black" id="Contact">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
           <ContactForm />
         </div>
       </section>

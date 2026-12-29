@@ -4,9 +4,21 @@ import { createClient as createServerClient } from "@supabase/supabase-js"
 import { createClient } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
 
+// Server actions are callable directly, so every admin action checks the role itself
+// instead of relying on app/admin/layout.tsx.
+async function requireAdmin(supabase: ReturnType<typeof createClient>) {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+  if (!user) return null
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single()
+  return profile?.role === "admin" ? user : null
+}
+
 // Subscriptions
 export async function getPendingSubscriptions() {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return []
 
   const { data: subscriptions, error } = await supabase
     .from("subscriptions")
@@ -27,6 +39,7 @@ export async function getPendingSubscriptions() {
 
 export async function getAllSubscriptions() {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return []
 
   const { data: subscriptions, error } = await supabase
     .from("subscriptions")
@@ -50,15 +63,14 @@ export async function getAllSubscriptions() {
 
 export async function approveSubscription(subscriptionId: string) {
   const supabase = createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await requireAdmin(supabase)
+  if (!user) return { error: "Unauthorized" }
 
   const { error } = await supabase
     .from("subscriptions")
     .update({
       status: "approved",
-      approved_by: user?.id,
+      approved_by: user.id,
       approved_at: new Date().toISOString(),
     })
     .eq("id", subscriptionId)
@@ -71,6 +83,7 @@ export async function approveSubscription(subscriptionId: string) {
 
 export async function rejectSubscription(subscriptionId: string, reason: string) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return { error: "Unauthorized" }
 
   const { error } = await supabase
     .from("subscriptions")
@@ -176,6 +189,7 @@ export async function reverseSubscriptionApproval(subscriptionId: string) {
 // Project Types
 export async function getAllProjectTypes() {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return []
   const { data, error } = await supabase.from("project_types").select("*, project_type_items(*)").order("display_order")
 
   if (error) return []
@@ -184,6 +198,7 @@ export async function getAllProjectTypes() {
 
 export async function createProjectType(formData: FormData) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return { error: "Unauthorized" }
 
   const name = formData.get("name") as string
   const description = formData.get("description") as string
@@ -199,6 +214,7 @@ export async function createProjectType(formData: FormData) {
 
 export async function updateProjectType(id: string, formData: FormData) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return { error: "Unauthorized" }
 
   const name = formData.get("name") as string
   const description = formData.get("description") as string
@@ -218,6 +234,7 @@ export async function updateProjectType(id: string, formData: FormData) {
 
 export async function deleteProjectType(id: string) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return { error: "Unauthorized" }
 
   const { error } = await supabase.from("project_types").delete().eq("id", id)
 
@@ -230,6 +247,7 @@ export async function deleteProjectType(id: string) {
 // Project Type Items
 export async function createProjectTypeItem(formData: FormData) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return { error: "Unauthorized" }
 
   const projectTypeId = formData.get("projectTypeId") as string
   const name = formData.get("name") as string
@@ -262,6 +280,7 @@ export async function createProjectTypeItem(formData: FormData) {
 
 export async function updateProjectTypeItem(id: string, formData: FormData) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return { error: "Unauthorized" }
 
   const name = formData.get("name") as string
   const description = formData.get("description") as string
@@ -291,6 +310,7 @@ export async function updateProjectTypeItem(id: string, formData: FormData) {
 
 export async function deleteProjectTypeItem(id: string) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return { error: "Unauthorized" }
 
   const { error } = await supabase.from("project_type_items").delete().eq("id", id)
 
@@ -303,6 +323,7 @@ export async function deleteProjectTypeItem(id: string) {
 // Customers & Projects
 export async function getAllCustomers() {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return []
 
   const { data: profiles, error: profilesError } = await supabase
     .from("profiles")
@@ -333,7 +354,8 @@ export async function getAllCustomers() {
 }
 
 export async function getCustomerProjects(userId: string) {
-  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
+  const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return []
 
   console.log("[v0] getCustomerProjects called for userId:", userId)
 
@@ -354,6 +376,7 @@ export async function getCustomerProjects(userId: string) {
 
 export async function getProjectDetails(projectId: string) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return null
   const { data, error } = await supabase
     .from("customer_projects")
     .select(`
@@ -372,6 +395,7 @@ export async function getProjectDetails(projectId: string) {
 
 export async function updateProjectStatus(projectId: string, status: string) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return { error: "Unauthorized" }
 
   const { data: project, error: fetchError } = await supabase
     .from("customer_projects")
@@ -435,46 +459,61 @@ export async function deleteCustomer(customerId: string) {
 
   if (profile?.role !== "admin") return { error: "Unauthorized" }
 
-  // Delete customer's files from blob storage
-  const { data: files } = await supabase.from("project_files").select("file_url").eq("uploaded_by", customerId)
+  const { data: projects, error: projectsError } = await supabase
+    .from("customer_projects")
+    .select("id")
+    .eq("user_id", customerId)
+  if (projectsError) return { error: projectsError.message }
+  const projectIds = (projects ?? []).map((p) => p.id)
 
-  if (files && files.length > 0) {
-    const { del } = await import("@vercel/blob")
-    for (const file of files) {
-      // Check if this is the last reference to the blob
-      const { count } = await supabase
-        .from("project_files")
-        .select("*", { count: "exact", head: true })
-        .eq("file_url", file.file_url)
+  // Collect blob URLs up front; blobs are only removed after every database delete succeeds,
+  // so a failure partway never leaves rows pointing at files that are already gone.
+  let filesQuery = supabase.from("project_files").select("file_url")
+  filesQuery =
+    projectIds.length > 0
+      ? filesQuery.or(`uploaded_by.eq.${customerId},project_id.in.(${projectIds.join(",")})`)
+      : filesQuery.eq("uploaded_by", customerId)
+  const { data: files, error: filesError } = await filesQuery
+  if (filesError) return { error: filesError.message }
+  const fileUrls = [...new Set((files ?? []).map((f) => f.file_url).filter(Boolean))]
 
-      if (count === 1) {
-        try {
-          await del(file.file_url)
-        } catch (e) {
-          console.error("[v0] Failed to delete blob:", e)
-        }
-      }
+  const steps = [
+    () => supabase.from("project_files").delete().eq("uploaded_by", customerId),
+    ...(projectIds.length > 0
+      ? [
+          () => supabase.from("item_requests").delete().in("project_id", projectIds),
+          () => supabase.from("project_files").delete().in("project_id", projectIds),
+        ]
+      : []),
+    () => supabase.from("customer_projects").delete().eq("user_id", customerId),
+    () => supabase.from("subscriptions").delete().eq("user_id", customerId),
+    () => supabase.from("profiles").delete().eq("id", customerId),
+  ]
+
+  for (const step of steps) {
+    const { error } = await step()
+    if (error) {
+      console.error("[v0] deleteCustomer step failed:", error)
+      revalidatePath("/admin/customers")
+      return { error: `Customer was only partially deleted: ${error.message}. Files were kept.` }
     }
   }
 
-  // Delete in order: files -> item_requests -> projects -> subscriptions -> profile
-  await supabase.from("project_files").delete().eq("uploaded_by", customerId)
-
-  // Get project IDs first
-  const { data: projects } = await supabase.from("customer_projects").select("id").eq("user_id", customerId)
-
-  if (projects && projects.length > 0) {
-    const projectIds = projects.map((p) => p.id)
-    await supabase.from("item_requests").delete().in("project_id", projectIds)
-    await supabase.from("project_files").delete().in("project_id", projectIds)
+  if (fileUrls.length > 0) {
+    const { del } = await import("@vercel/blob")
+    for (const url of fileUrls) {
+      const { count } = await supabase
+        .from("project_files")
+        .select("*", { count: "exact", head: true })
+        .eq("file_url", url)
+      if (count !== 0) continue
+      try {
+        await del(url)
+      } catch (e) {
+        console.error("[v0] Failed to delete blob:", e)
+      }
+    }
   }
-
-  await supabase.from("customer_projects").delete().eq("user_id", customerId)
-  await supabase.from("subscriptions").delete().eq("user_id", customerId)
-
-  const { error } = await supabase.from("profiles").delete().eq("id", customerId)
-
-  if (error) return { error: error.message }
 
   revalidatePath("/admin/customers")
   return { success: true }
@@ -483,9 +522,8 @@ export async function deleteCustomer(customerId: string) {
 // Item Requests
 export async function createItemRequest(formData: FormData) {
   const supabase = createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await requireAdmin(supabase)
+  if (!user) return { error: "Unauthorized" }
 
   const projectId = formData.get("projectId") as string
   const title = formData.get("title") as string
@@ -499,7 +537,7 @@ export async function createItemRequest(formData: FormData) {
     .from("item_requests")
     .insert({
       project_id: projectId,
-      requested_by: user?.id,
+      requested_by: user.id,
       title,
       description,
       why_needed: whyNeeded,
@@ -517,6 +555,7 @@ export async function createItemRequest(formData: FormData) {
 
 export async function cancelItemRequest(requestId: string, projectId: string) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return { error: "Unauthorized" }
 
   const { error } = await supabase.from("item_requests").update({ status: "cancelled" }).eq("id", requestId)
 
@@ -528,6 +567,7 @@ export async function cancelItemRequest(requestId: string, projectId: string) {
 
 export async function acceptItemRequest(requestId: string, projectId: string) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return { error: "Unauthorized" }
 
   const { error } = await supabase
     .from("item_requests")
@@ -547,6 +587,7 @@ export async function acceptItemRequest(requestId: string, projectId: string) {
 
 export async function rejectItemUpload(requestId: string, projectId: string, reason?: string) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return { error: "Unauthorized" }
 
   const { error } = await supabase
     .from("item_requests")
@@ -622,6 +663,9 @@ export async function adminCreateProject(formData: FormData) {
 // Stats
 export async function getAdminStats() {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) {
+    return { totalCustomers: 0, pendingSubscriptions: 0, totalProjects: 0, pendingRequests: 0 }
+  }
 
   const [
     { count: totalCustomers },
@@ -740,6 +784,7 @@ export async function deleteDeliverable(fileId: string, projectId: string) {
 // Projects
 export async function getAllProjects(statusFilter?: string) {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return []
 
   let query = supabase
     .from("customer_projects")
@@ -760,6 +805,7 @@ export async function getAllProjects(statusFilter?: string) {
 
 export async function getPendingProjects() {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return []
 
   const { data, error } = await supabase
     .from("customer_projects")
@@ -775,6 +821,7 @@ export async function getPendingProjects() {
 
 export async function getAllDeliverables() {
   const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return []
 
   const { data, error } = await supabase
     .from("project_files")
@@ -791,13 +838,8 @@ export async function getAllDeliverables() {
 }
 
 export async function getProjectsForDeliverableUpload() {
-  const supabase = createClient({
-    global: {
-      headers: {
-        Authorization: `Bearer ${process.env.SUPABASE_SERVICE_ROLE_KEY}`,
-      },
-    },
-  })
+  const supabase = createClient()
+  if (!(await requireAdmin(supabase))) return []
 
   const { data, error } = await supabase
     .from("customer_projects")
@@ -805,22 +847,41 @@ export async function getProjectsForDeliverableUpload() {
     .order("created_at", { ascending: false })
 
   if (error) {
-    console.log("[v0] getProjectsForDeliverableUpload error:", error)
+    console.error("getProjectsForDeliverableUpload error:", error)
     return []
   }
-  console.log("[v0] getProjectsForDeliverableUpload returned", data?.length, "projects")
-  return data || []
+
+  // Supabase types embedded relations as arrays; a many-to-one FK returns a single object at runtime.
+  return (data ?? []).map((project) => {
+    const profile = Array.isArray(project.profiles) ? (project.profiles[0] ?? null) : project.profiles
+    return {
+      id: project.id as string,
+      name: project.name as string,
+      status: project.status as string,
+      user_id: project.user_id as string,
+      profiles: profile
+        ? {
+            full_name: (profile.full_name ?? null) as string | null,
+            email: profile.email as string,
+            company_name: (profile.company_name ?? null) as string | null,
+          }
+        : null,
+    }
+  })
 }
 
 export async function getCustomerById(id: string) {
+  const sessionClient = createClient()
+  const {
+    data: { user },
+  } = await sessionClient.auth.getUser()
+  if (!user) return null
+
+  const { data: requester } = await sessionClient.from("profiles").select("role").eq("id", user.id).single()
+  if (requester?.role !== "admin") return null
+
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
-    cookies: {
-      get() {
-        return undefined
-      },
-      set() {},
-      remove() {},
-    },
+    auth: { persistSession: false, autoRefreshToken: false },
   })
 
   const { data: customer, error } = await supabase.from("profiles").select("*, subscriptions(*)").eq("id", id).single()

@@ -116,9 +116,9 @@ export function TemplatesGrid({ templates }: TemplatesGridProps) {
                     <span className="ml-2">View</span>
                   </Link>
                 </Button>
-                {template.download_url && (
+                {template.downloadUrl && (
                   <Button asChild size="sm">
-                    <a href={template.download_url} download>
+                    <a href={template.downloadUrl} download>
                       <DownloadIcon />
                       <span className="ml-2">Download</span>
                     </a>

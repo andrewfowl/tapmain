@@ -1,6 +1,7 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Bebas_Neue, Roboto_Condensed } from "next/font/google";
+import { ThemeProvider } from "@/components/theme-provider";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -8,10 +9,19 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { GrainOverlay } from "@/components/grain-overlay";
 import ClientAppWrapper from "@/components/client-app-wrapper";
+import { JsonLd, ORGANIZATION } from "@/lib/structured-data";
+import { AttributionCapture } from "@/components/attribution-capture";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+// Free stand-in for Univers Condensed until licensed webfont files are added.
+const bodyCondensed = Roboto_Condensed({
+  subsets: ["latin"],
+  variable: "--font-body-condensed",
   display: "swap",
 });
 
@@ -21,17 +31,27 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const bebas = Bebas_Neue({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bebas",
+  display: "swap",
+});
+
+const SITE_TITLE = "Technical Accounting for Web3 and AI Companies | US GAAP, Audit Readiness – TechAccountingPro"
+const SITE_DESCRIPTION =
+  "Audit-ready US GAAP reporting for Web3 and AI companies, led by a former KPMG technical accountant. Token and stock compensation, usage-based revenue, technical memos, and audit support on a monthly plan."
+
 export const metadata: Metadata = {
-  title:
-    "TechAccountingPro | Expert Technical Accounting Services Tailored to Your Business Needs.",
-  description:
-    "Solve complex crypto accounting questions with TechAccountingPro. Access expert insights, actionable templates, and proven methodologies to modernize your accounting practices with cutting-edge technology.",
+  metadataBase: new URL("https://techaccountingpro.com"),
+  title: { default: SITE_TITLE, template: "%s | TechAccountingPro" },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
   openGraph: {
     url: "https://techaccountingpro.com/",
-    title: "TechAccountingPro | Your Technical Accounting Expert.",
-    description:
-      "Solve complex crypto accounting questions with TechAccountingPro.",
-    images: ["/images/logos/tap-logo.png"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "TechAccountingPro" }],
     siteName: "TechAccountingPro",
     locale: "en_US",
     type: "website",
@@ -40,11 +60,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@tech_accounting",
     creator: "@tech_accounting",
-    title:
-      "TechAccountingPro | Expert Technical Accounting Services Tailored to Your Business Needs.",
-    description:
-      "Unlock complex US GAAP and digital assets accounting solutions with TechAccountingPro.",
-    images: ["/images/logos/tap-logo.png"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/images/og-image.png"],
   },
   generator: "v0.app",
   other: { "base:app_id": "695dd7f6646908900bbdaa0d" },
@@ -56,7 +74,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="light" suppressHydrationWarning>
       <head>
         <Script
           id="gtm-init"
@@ -71,12 +89,12 @@ export default function RootLayout({
         />
 
         <Script
-          async
           src="https://www.googletagmanager.com/gtag/js?id=G-YBDYMPZ471"
+          strategy="lazyOnload"
         />
         <Script
           id="gtag-init"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
             window.dataLayer = window.dataLayer || [];
@@ -87,24 +105,7 @@ export default function RootLayout({
           }}
         />
 
-        <Script
-          id="fb-pixel"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)n._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '756082456105844');
-            fbq('track', 'PageView');
-          `,
-          }}
-        />
+        {/* Meta Pixel (756082456105844) is initialized by the GTM-NVT9NSG container; a second inline init double-counts events. */}
         <noscript>
           <img
             height="1"
@@ -115,7 +116,9 @@ export default function RootLayout({
           />
         </noscript>
       </head>
-      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans`}>
+      <body className={`${inter.variable} ${bodyCondensed.variable} ${jetbrainsMono.variable} ${bebas.variable} font-sans`}>
+        <JsonLd data={ORGANIZATION} />
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
         <ClientAppWrapper>
           <noscript>
             <iframe
@@ -131,11 +134,13 @@ export default function RootLayout({
           <main className="min-h-screen">{children}</main>
           <SiteFooter />
           <Analytics />
+          <AttributionCapture />
         </ClientAppWrapper>
+        </ThemeProvider>
 
         <Script
           id="linkedin-insight"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
             _linkedin_partner_id = "8130930";
@@ -146,7 +151,7 @@ export default function RootLayout({
         />
         <Script
           id="linkedin-init"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
             (function(l) {
