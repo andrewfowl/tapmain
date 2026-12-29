@@ -1,4 +1,4 @@
-type LeadSource = "contact_form" | "audit_readiness_assessment"
+type LeadSource = "contact_form" | "audit_readiness_assessment" | "technical_inquiry"
 
 declare global {
   interface Window {

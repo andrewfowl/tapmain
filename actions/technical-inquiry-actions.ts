@@ -3,21 +3,36 @@
 import { createServerClient } from "@supabase/ssr"
 import { cookies, headers } from "next/headers"
 import { sendTechnicalInquiryEmails } from "@/lib/email"
+import {
+  INQUIRY_FIELD_LIMITS,
+  INQUIRY_LONG_TEXT_LIMIT,
+  INQUIRY_SUBJECTS,
+  INQUIRY_TITLES,
+} from "@/lib/technical-inquiry"
 
 const MAX_INQUIRIES_PER_HOUR = 3
 const EMAIL_PATTERN = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/
-const FIELD_LIMITS: Record<string, number> = {
-  title: 50,
-  firstName: 100,
-  lastName: 100,
-  email: 254,
-  phone: 50,
-  position: 150,
-  company: 200,
-  subject: 200,
-  subcategory: 200,
-}
-const LONG_TEXT_LIMIT = 10000
+const PHONE_PATTERN = /^[+\d\s().-]*$/
+const REQUIRED_FIELDS = [
+  "title",
+  "firstName",
+  "lastName",
+  "email",
+  "position",
+  "company",
+  "subject",
+  "background",
+  "inquiryQuestions",
+]
+const LONG_TEXT_FIELDS = [
+  "background",
+  "supportDocumentation",
+  "inquiryQuestions",
+  "authoritativeReferences",
+  "preliminaryConclusions",
+  "affirmativeEvidence",
+  "contradictiveEvidence",
+]
 
 function field(formData: FormData, name: string): string {
   const value = formData.get(name)
@@ -30,21 +45,39 @@ export async function submitTechnicalInquiry(formData: FormData) {
     return { success: false, error: "Invalid submission" }
   }
 
-  const email = field(formData, "email")
-  if (!field(formData, "firstName") || !field(formData, "lastName") || !email) {
+  if (REQUIRED_FIELDS.some((name) => !field(formData, name))) {
     return { success: false, error: "Please fill in all required fields" }
   }
+  const email = field(formData, "email")
   if (!EMAIL_PATTERN.test(email)) {
     return { success: false, error: "Please provide a valid email address" }
   }
-  for (const [name, limit] of Object.entries(FIELD_LIMITS)) {
+  if (!PHONE_PATTERN.test(field(formData, "phone"))) {
+    return { success: false, error: "Please provide a valid phone number" }
+  }
+  if (!(INQUIRY_TITLES as readonly string[]).includes(field(formData, "title"))) {
+    return { success: false, error: "Please select a title" }
+  }
+  if (!(INQUIRY_SUBJECTS as readonly string[]).includes(field(formData, "subject"))) {
+    return { success: false, error: "Please select a framework" }
+  }
+  for (const [name, limit] of Object.entries(INQUIRY_FIELD_LIMITS)) {
     if (field(formData, name).length > limit) return { success: false, error: `The ${name} field is too long` }
   }
-  for (const [name, value] of formData.entries()) {
-    if (typeof value === "string" && value.length > LONG_TEXT_LIMIT) {
-      return { success: false, error: `The ${name} field is too long` }
-    }
+  if (LONG_TEXT_FIELDS.some((name) => field(formData, name).length > INQUIRY_LONG_TEXT_LIMIT)) {
+    return { success: false, error: "One of the text fields is too long" }
   }
+  if (
+    field(formData, "preliminaryConclusions") &&
+    (!field(formData, "affirmativeEvidence") || !field(formData, "contradictiveEvidence"))
+  ) {
+    return { success: false, error: "Please add supporting and contradicting evidence for your conclusion" }
+  }
+  if (formData.get("termsAccepted") !== "true" || formData.get("privacyAccepted") !== "true") {
+    return { success: false, error: "Please accept the Terms of Service and Privacy Policy" }
+  }
+
+  const optional = (name: string) => field(formData, name) || null
 
   const headersList = await headers()
   const ipAddress = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || headersList.get("x-real-ip") || ""
@@ -80,32 +113,32 @@ export async function submitTechnicalInquiry(formData: FormData) {
 
     const inquiryData = {
       ip_address: ipAddress,
-      title: formData.get("title") as string,
-      first_name: formData.get("firstName") as string,
-      last_name: formData.get("lastName") as string,
+      title: field(formData, "title"),
+      first_name: field(formData, "firstName"),
+      last_name: field(formData, "lastName"),
       email: email.toLowerCase(),
-      phone: (formData.get("phone") as string) || null,
-      position: formData.get("position") as string,
-      company: formData.get("company") as string,
-      subject: formData.get("subject") as string,
-      subcategory: (formData.get("subcategory") as string) || null,
-      background: (formData.get("background") as string) || null,
-      support_documentation: (formData.get("supportDocumentation") as string) || null,
-      inquiry_questions: (formData.get("inquiryQuestions") as string) || null,
-      authoritative_references: (formData.get("authoritativeReferences") as string) || null,
-      preliminary_conclusions: (formData.get("preliminaryConclusions") as string) || null,
-      affirmative_evidence: (formData.get("affirmativeEvidence") as string) || null,
-      contradictive_evidence: (formData.get("contradictiveEvidence") as string) || null,
-      terms_accepted: formData.get("termsAccepted") === "true",
-      privacy_accepted: formData.get("privacyAccepted") === "true",
+      phone: optional("phone"),
+      position: field(formData, "position"),
+      company: field(formData, "company"),
+      subject: field(formData, "subject"),
+      subcategory: optional("subcategory"),
+      background: optional("background"),
+      support_documentation: optional("supportDocumentation"),
+      inquiry_questions: optional("inquiryQuestions"),
+      authoritative_references: optional("authoritativeReferences"),
+      preliminary_conclusions: optional("preliminaryConclusions"),
+      affirmative_evidence: optional("affirmativeEvidence"),
+      contradictive_evidence: optional("contradictiveEvidence"),
+      terms_accepted: true,
+      privacy_accepted: true,
       status: "pending",
     }
 
-    const { data, error } = await supabase.from("technical_inquiries").insert(inquiryData).select()
+    const { error } = await supabase.from("technical_inquiries").insert(inquiryData)
 
     if (error) {
       console.error("Error submitting technical inquiry:", error)
-      return { success: false, error: error.message }
+      return { success: false, error: "We couldn't save your inquiry. Please try again or email us." }
     }
 
     const emailData = {
@@ -133,7 +166,7 @@ export async function submitTechnicalInquiry(formData: FormData) {
       // Don't fail the submission if emails fail, just log the error
     }
 
-    return { success: true, data }
+    return { success: true }
   } catch (error) {
     console.error("Unexpected error:", error)
     return { success: false, error: "An unexpected error occurred" }
