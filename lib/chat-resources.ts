@@ -31,7 +31,7 @@ export const CHAT_RESOURCES = {
   },
   contact: {
     title: "Talk to the Team",
-    description: "Book time with Andrei Belonogov, a former KPMG technical accountant.",
+    description: "Book time with Andrei Belonogov, a former Big 4 technical accountant.",
     href: "/contact",
   },
 } as const

@@ -48,7 +48,7 @@ export function SiteFooter() {
             </Link>
             <p className="text-white/60 mb-8 max-w-lg leading-relaxed">
               Technical accounting and financial reporting for Web3 and AI companies. Delivered by founder Andrei
-              Belonogov, a former KPMG technical accountant, on a monthly plan.
+              Belonogov, a former Big 4 technical accountant, on a monthly plan.
             </p>
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-3">
@@ -91,6 +91,12 @@ export function SiteFooter() {
               <a href={BLOG_URL} target="_blank" rel="noopener" className="text-white/60 hover:text-white transition-colors">
                 Blog
               </a>
+              <Link href="/checklist" data-entry-point="footer_checklist" className="text-white/60 hover:text-white transition-colors">
+                Audit Readiness Checklist
+              </Link>
+              <Link href="/contact/technical-inquiry" data-entry-point="footer_inquiry" className="text-white/60 hover:text-white transition-colors">
+                Technical Inquiry
+              </Link>
               <Link href="/templates" className="text-white/60 hover:text-white transition-colors">
                 Templates
               </Link>

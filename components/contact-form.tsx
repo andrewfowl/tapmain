@@ -6,14 +6,10 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { BOOKING_URL } from "@/lib/site"
 import { Checkbox } from "@/components/ui/checkbox"
-import TechnicalInquiryForm from "./technical-inquiry-form"
 import { submitContactForm } from "@/actions/contact-actions"
 import { trackLead } from "@/lib/analytics"
 
-type ContactType = "general" | "technical"
-
 export default function ContactForm() {
-  const [contactType, setContactType] = useState<ContactType>("general")
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -75,16 +71,18 @@ export default function ContactForm() {
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
-  if (contactType === "technical") {
-    return <TechnicalInquiryForm onBack={() => setContactType("general")} />
-  }
-
   return (
     <div className="space-y-12 py-8">
       <div className="text-center space-y-4">
         <h2 className="text-3xl md:text-4xl font-bold text-white">Get in touch</h2>
         <p className="text-white/80 text-lg max-w-xl mx-auto">
           Tell us about your accounting question or upcoming audit.
+        </p>
+        <p className="text-sm text-white/60 max-w-xl mx-auto">
+          Have a detailed question that needs research?{" "}
+          <Link href="/contact/technical-inquiry" data-entry-point="contact_form_inquiry" className="text-white underline hover:text-brand">
+            Submit a technical inquiry
+          </Link>
         </p>
       </div>
 

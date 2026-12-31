@@ -35,7 +35,7 @@ export const whyChooseUs = [
   {
     title: "Written for the auditor who reads it",
     description:
-      "Every position comes with the memo, the supporting calculation, the journal entries, and the disclosure. Andrei trained at KPMG, so the work is prepared the way a Big 4 reviewer expects to see it.",
+      "Every position comes with the memo, the supporting calculation, the journal entries, and the disclosure. Andrei trained in Big 4 technical accounting, so the work is prepared the way an audit reviewer expects to see it.",
   },
   {
     title: "A set monthly fee",

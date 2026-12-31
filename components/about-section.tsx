@@ -12,7 +12,7 @@ const facts = [
   { label: "Founded", value: "March 2022" },
   { label: "Headquarters", value: "Louisville, KY" },
   { label: "Founder credentials", value: "PhD, CPA, FCCA" },
-  { label: "Background", value: "KPMG · Big Four" },
+  { label: "Background", value: "Big 4 technical accounting" },
 ]
 
 const experience = ["KPMG", "Brown-Forman", "Aragon", "Figment"]

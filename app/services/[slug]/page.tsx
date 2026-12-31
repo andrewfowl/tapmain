@@ -5,6 +5,7 @@ import { ArrowLeft, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SERVICES, getService } from "@/lib/services"
 import { JsonLd, SITE_URL } from "@/lib/structured-data"
+import { ServiceNextSteps } from "@/components/service-next-steps"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -73,6 +74,8 @@ export default async function ServicePage({ params }: Props) {
             <Link href="/#pricing">See plans</Link>
           </Button>
         </div>
+
+        <ServiceNextSteps slug={service.slug} />
 
         <nav aria-label="Other services" className="border-t border-white/10 pt-10">
           <h2 className="text-sm text-white/40 mb-4">Other services</h2>
